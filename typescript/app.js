@@ -152,17 +152,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L05.md",
-    "code": "// TypeScript: Apa itu TypeScript?\nconst lessonTopic: string = \"Apa itu TypeScript?\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// JavaScript - Tidak ada type checking\nfunction tambah(a, b) {\nreturn a + b;\n}\n\nconst hasil = tambah(\"5\", 10); // \"510\" (string concatenation)\n// Tidak ada error, meski mungkin bukan yang diharapkan\n",
     "quiz": {
-      "question": "Apa konsep utama dari Apa itu TypeScript??",
+      "question": "Apa yang terjadi pada anotasi tipe TypeScript ketika kode dikompilasi menjadi JavaScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Anotasi tipe dipertahankan sebagai metadata dan diperiksa lagi saat runtime",
+        "Anotasi tipe dihapus seluruhnya (type erasure); JavaScript hasil kompilasi tidak mengandung informasi tipe",
+        "Anotasi tipe diubah menjadi validasi otomatis yang melempar error saat runtime",
+        "Kode tidak bisa dikompilasi karena JavaScript tidak mendukung anotasi tipe"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "TypeScript adalah superset JavaScript dengan pemeriksaan tipe yang hanya terjadi saat kompilasi (compile-time). Saat tsc meng-emit JavaScript, semua anotasi tipe dihapus (type erasure), sehingga tidak ada pemeriksaan tipe apa pun di runtime."
     }
   },
   {
@@ -176,17 +176,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L04.md",
-    "code": "// TypeScript: TypeScript vs JavaScript\nconst lessonTopic: string = \"TypeScript vs JavaScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// JavaScript (valid TypeScript)\nfunction tambah(a, b) {\nreturn a + b;\n}\n\n// TypeScript (lebih informatif)\nfunction tambah(a: number, b: number): number {\nreturn a + b;\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari TypeScript vs JavaScript?",
+      "question": "Pernyataan mana yang paling tepat menggambarkan perbedaan TypeScript dan JavaScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "TypeScript berjalan di engine khusus yang berbeda dari JavaScript",
+        "JavaScript memeriksa tipe secara statis, sedangkan TypeScript memeriksanya saat runtime",
+        "TypeScript menambahkan static type checking di atas JavaScript, sehingga kesalahan tipe tertangkap sebelum kode dijalankan",
+        "Kode TypeScript tidak dapat memakai library JavaScript yang sudah ada"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "TypeScript adalah JavaScript ditambah sistem tipe statis dan fitur compile-time. Hasil kompilasinya tetap JavaScript biasa yang berjalan di engine yang sama, dan seluruh ekosistem/library JavaScript tetap dapat dipakai."
     }
   },
   {
@@ -200,17 +200,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L05.md",
-    "code": "// TypeScript: Instalasi TypeScript\nconst lessonTopic: string = \"Instalasi TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "# Cek versi Node.js\nnode --version\n\n# Cek versi npm\nnpm --version\n",
     "quiz": {
-      "question": "Apa konsep utama dari Instalasi TypeScript?",
+      "question": "Perintah yang benar untuk menginstal TypeScript secara global dan memeriksa versinya adalah...",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "npm install -g typescript, lalu tsc --version",
+        "npm install typescript-global, lalu ts --version",
+        "node install typescript, lalu node --tsc-version",
+        "npm get typescript, lalu typescript version"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Compiler TypeScript didistribusikan lewat paket npm bernama 'typescript'. Instalasi global dengan 'npm install -g typescript' menyediakan perintah tsc, dan 'tsc --version' menampilkan versi yang terpasang."
     }
   },
   {
@@ -224,17 +224,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L03.md",
-    "code": "// TypeScript: TypeScript Compiler (tsc)\nconst lessonTopic: string = \"TypeScript Compiler (tsc)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "# File: hello.ts\ntsc hello.ts\n\n# Akan menghasilkan hello.js di direktori yang sama\n",
     "quiz": {
-      "question": "Apa konsep utama dari TypeScript Compiler (tsc)?",
+      "question": "Sebuah file TypeScript mengandung type error. Apa yang dilakukan tsc secara default saat file itu dikompilasi?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "tsc menolak berjalan dan tidak menghasilkan file apa pun",
+        "tsc otomatis memperbaiki type error tersebut sebelum meng-emit",
+        "tsc hanya menampilkan error di terminal tanpa proses kompilasi sama sekali",
+        "tsc melaporkan error, tetapi tetap meng-emit file JavaScript; emit hanya berhenti jika opsi noEmitOnError bernilai true"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Ini kesalahan umum: banyak yang mengira type error menghentikan kompilasi. Faktanya, secara default tsc tetap meng-emit JavaScript meskipun ada error, karena emit dan pemeriksaan tipe adalah dua tahap terpisah. Perilaku itu baru berubah bila 'noEmitOnError': true disetel di tsconfig.json."
     }
   },
   {
@@ -248,17 +248,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L08.md",
-    "code": "// TypeScript: Hello World: Program Pertama\nconst lessonTopic: string = \"Hello World: Program Pertama\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// hello.ts - TypeScript Hello World\nconst message: string = \"Hello, TypeScript World!\";\nconsole.log(message);\n",
     "quiz": {
-      "question": "Apa konsep utama dari Hello World: Program Pertama?",
+      "question": "File hello.ts berisi: const pesan: string = \"Halo, TypeScript!\"; console.log(pesan); Setelah dikompilasi dengan tsc, seperti apa isi hello.js?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Tetap memuat anotasi ': string' karena JavaScript modern sudah mendukungnya",
+        "Memuat pemeriksaan typeof pesan === 'string' yang ditambahkan otomatis oleh tsc",
+        "Anotasi tipe hilang; isinya JavaScript biasa: const pesan = \"Halo, TypeScript!\"; console.log(pesan);",
+        "Kompilasi gagal karena console.log tidak memiliki deklarasi tipe"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Hasil emit tsc adalah JavaScript murni tanpa anotasi tipe. Deklarasi console.log dan fungsi global lain tersedia lewat file deklarasi lib bawaan TypeScript, jadi kompilasi berjalan normal."
     }
   },
   {
@@ -272,17 +272,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L01.md",
-    "code": "// TypeScript: Project Setup & Lingkungan Kerja\nconst lessonTopic: string = \"Project Setup & Lingkungan Kerja\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "my-typescript-project/\n├── src/                    # Source code TypeScript\n│   ├── index.ts           # Entry point\n│   ├── utils/\n│   │   └── helper.ts\n│   └── types/\n│       └── index.ts\n├── dist/                   # Output JavaScript (dihasilkan oleh tsc)\n│   ├── index.js\n│   ├── utils/\n│   └── types/\n├── tests/                  # Unit tests (jika ada)\n│   └── helper.test.ts\n├── node_modules/           # Dependencies (di-ignore di git)\n├── package.json           # NPM manifest\n├── tsconfig.json          # TypeScript configuration\n├── .gitignore             # Git ignore rules\n└── README.md              # Project documentation\n",
     "quiz": {
-      "question": "Apa konsep utama dari Project Setup & Lingkungan Kerja?",
+      "question": "Cara tercepat membuat file tsconfig.json baru dengan konfigurasi awal di sebuah folder proyek adalah...",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menjalankan npm create tsconfig",
+        "Menjalankan tsc --init di folder proyek tersebut",
+        "Menjalankan node --init-tsconfig",
+        "Membuat file tsconfig.json kosong; tsc akan mengisinya otomatis saat kompilasi pertama"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Perintah 'tsc --init' menghasilkan tsconfig.json berisi opsi-opsi umum (target, module, strict, dan lain-lain) yang sebagian besar masih berupa komentar dan siap disesuaikan dengan kebutuhan proyek."
     }
   },
   {
@@ -296,17 +296,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L04.md",
-    "code": "// TypeScript: tsconfig.json: Struktur dan Opsi\nconst lessonTopic: string = \"tsconfig.json: Struktur dan Opsi\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dengan \"esModuleInterop\": true, library CommonJS bisa diimpor seperti ini:\nimport express from \"express\";\n\n// Tanpa esModuleInterop, dulu perlu: import * as express from \"express\";\nconst app = express();\n",
     "quiz": {
-      "question": "Apa konsep utama dari tsconfig.json: Struktur dan Opsi?",
+      "question": "Di tsconfig.json, opsi apa yang menentukan folder tujuan file JavaScript hasil kompilasi?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "outDir",
+        "rootDir",
+        "baseUrl",
+        "declarationDir"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "'outDir' menentukan direktori output hasil emit (misalnya './dist'). 'rootDir' justru menentukan akar struktur folder sumber yang dipakai untuk menyusun struktur output, sedangkan 'baseUrl' berkaitan dengan resolusi modul non-relatif."
     }
   },
   {
@@ -320,17 +320,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L01.md",
-    "code": "// TypeScript: Strict Mode Options\nconst lessonTopic: string = \"Strict Mode Options\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dengan flag ini (bagian dari \"strict\"), variabel catch bertipe unknown —\n// wajib di-narrow dulu sebelum dipakai:\ntry {\n  JSON.parse(\"{ rusak\");\n} catch (err) {\n  if (err instanceof Error) {\n    console.log(\"Pesan error:\", err.message);\n  } else {\n    console.log(\"Error tak dikenal:\", String(err));\n  }\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Strict Mode Options?",
+      "question": "Apa efek menyetel \"strict\": true di tsconfig.json?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Mengaktifkan pemeriksaan tipe di runtime untuk seluruh proyek",
+        "Menonaktifkan semua peringatan agar kompilasi lebih cepat",
+        "Hanya mengaktifkan noImplicitAny, opsi strict lain harus disetel satu per satu",
+        "Mengaktifkan sekaligus keluarga opsi pemeriksaan ketat, termasuk strictNullChecks, noImplicitAny, dan strictFunctionTypes"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "'strict' adalah payung (umbrella flag) yang mengaktifkan semua opsi strict sekaligus: strictNullChecks, noImplicitAny, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, noImplicitThis, dan alwaysStrict. Masing-masing masih bisa dimatikan satu per satu bila diperlukan."
     }
   },
   {
@@ -344,17 +344,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L03.md",
-    "code": "// TypeScript: Tipe Primitif: string, number, boolean\nconst lessonTopic: string = \"Tipe Primitif: string, number, boolean\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Deklarasi string dengan explicit type\nlet nama: string = \"Budi\";\nlet pesan: string = 'Hello, World!';\nlet template: string = `Nama: ${nama}, Usia: 25`;\n\n// Type inference - TypeScript otomatis menebak tipe\nlet kota = \"Jakarta\"; // inferred as string\nlet deskripsi = `Kota ${kota} adalah ibu kota Indonesia`;\n\n// Operasi string umum\nlet panjang: number = nama.length;\nlet hurufPertama: string = nama[0];\nlet upper: string = nama.toUpperCase();\nlet lower: string = nama.toLowerCase();\n",
     "quiz": {
-      "question": "Apa konsep utama dari Tipe Primitif: string, number, boolean?",
+      "question": "Apa hasil kompilasi kode berikut? let umur: number = \"25\";",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Berhasil, karena string \"25\" otomatis dikonversi menjadi number",
+        "Berhasil, karena number dan string dianggap kompatibel di TypeScript",
+        "Error: Type 'string' is not assignable to type 'number'",
+        "Berhasil, tetapi nilai umur menjadi NaN saat runtime"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "TypeScript memeriksa kesesuaian tipe saat assignment. String literal tidak dapat diberikan ke variabel bertipe number dan tidak ada konversi implisit seperti di sebagian bahasa lain, sehingga tsc melaporkan error ketidakcocokan tipe."
     }
   },
   {
@@ -368,17 +368,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L01.md",
-    "code": "// TypeScript: Type Inference (Inferensi Tipe)\nconst lessonTopic: string = \"Type Inference (Inferensi Tipe)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// TypeScript inference menebak tipe dari nilai\nlet message = \"hello\";     // inferred: string\nlet count = 42;           // inferred: number\nlet isDone = true;      // inferred: boolean\n\n// const memberikan inference yang lebih ketat\nconst PI = 3.14;       // inferred: 3.14 (literal type, bukan number)\nconst names = [\"Alice\", \"Bob\"]; // inferred: string[]\n",
     "quiz": {
-      "question": "Apa konsep utama dari Type Inference (Inferensi Tipe)?",
+      "question": "Perhatikan kode: let skor = 10; skor = \"sepuluh\"; Apa yang dikatakan TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Error, karena dari inisialisasi 10 TypeScript menyimpulkan (infer) tipe skor adalah number",
+        "Tidak error, karena let selalu bertipe any bila tanpa anotasi",
+        "Tidak error, karena nilai baru akan dikonversi otomatis ke number",
+        "Error hanya jika skor dideklarasikan dengan const"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Inilah type inference: tanpa anotasi pun, TypeScript menyimpulkan tipe dari nilai awal. Karena skor diinisialisasi dengan 10, tipenya dikunci sebagai number dan assignment string sesudahnya menjadi error."
     }
   },
   {
@@ -392,17 +392,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L04.md",
-    "code": "// TypeScript: Tipe any vs unknown\nconst lessonTopic: string = \"Tipe any vs unknown\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// any: type checking dimatikan\nlet value: any = \"teks\";\nvalue = 123; // OK\nvalue = true; // OK\nvalue.toFixed(2); // OK (tidak error meski value sekarang boolean)\n\n// any dari external sources (misal: API response)\nconst response: any = fetch('/api/data');\nconsole.log(response.data.id); // Tidak ada error, tapi berisiko runtime error\n\n// any dalam array\nlet mixedArray: any[] = [\"string\", 123, true, { id: 1 }];\n",
     "quiz": {
-      "question": "Apa konsep utama dari Tipe any vs unknown?",
+      "question": "Diberikan: let a: any = terimaData(); let b: unknown = terimaData(); Baris mana yang menimbulkan error kompilasi?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "a.toFixed(2) — karena any tetap diperiksa sebagian",
+        "b.toFixed(2) — karena nilai unknown tidak boleh dioperasikan sebelum dipersempit (narrowing) tipenya",
+        "Keduanya error karena hasil fungsi tidak bertipe",
+        "Keduanya aman karena any dan unknown berperilaku sama"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Perbedaan kunci any dan unknown: any mematikan pemeriksaan tipe sehingga operasi apa pun lolos, sedangkan unknown adalah versi aman — nilainya harus dipersempit dulu (misalnya dengan typeof) sebelum boleh dioperasikan. Karena itu unknown lebih dianjurkan untuk data dari luar."
     }
   },
   {
@@ -416,17 +416,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L07.md",
-    "code": "// TypeScript: Tipe Khusus: void, never, null, undefined\nconst lessonTopic: string = \"Tipe Khusus: void, never, null, undefined\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// void untuk fungsi tanpa return\nfunction logMessage(msg: string): void {\nconsole.log(msg);\n// tidak ada return statement\n}\n\nlogMessage(\"Hello\"); // OK\n\n// return expression dalam fungsi void tidak diizinkan\n// function badLog(msg: string): void { return msg; } // Error\n\n// Variabel void hanya bisa diassign dengan undefined atau null\nlet v: void;\nv = undefined; // OK\n// v = null; // Error jika strictNullChecks aktif\n// v = 5; // Error: number tidak bisa diassign ke void\n\n// Callback functions sering menggunakan void\nfunction processItems(items: string[], callback: (item: string) => void) {\nitems.forEach(callback);\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Tipe Khusus: void, never, null, undefined?",
+      "question": "Fungsi gagal(): never { throw new Error(\"gagal total\"); } Mengapa tipe kembalian never tepat untuk fungsi ini?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena fungsi mengembalikan nilai undefined secara implisit",
+        "Karena fungsi mengembalikan null ketika terjadi error",
+        "Karena never berarti fungsi boleh mengembalikan tipe apa saja",
+        "Karena fungsi tidak pernah selesai secara normal — ia selalu melempar error sehingga tidak pernah menghasilkan nilai kembalian"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "never adalah tipe untuk nilai yang tidak pernah terjadi: fungsi yang selalu throw atau loop tanpa henti. Berbeda dengan void (fungsi selesai tanpa nilai kembalian yang berarti), fungsi bertipe never tidak pernah mencapai akhir eksekusinya secara normal."
     }
   },
   {
@@ -440,17 +440,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L06.md",
-    "code": "// TypeScript: Array dan Tuple\nconst lessonTopic: string = \"Array dan Tuple\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Array dengan tipe spesifik\nlet names: string[] = [\"Budi\", \"Ani\", \"Siti\"];\nlet numbers: number[] = [1, 2, 3, 4, 5];\nlet booleans: boolean[] = [true, false, true];\n\n// Generic syntax (setara dengan di atas)\nlet names2: Array<string> = [\"Ali\", \"Bina\"];\nlet numbers2: Array<number> = [10, 20, 30];\n\n// Type inference untuk array\nlet inferredStrings = [\"a\", \"b\"]; // inferred as string[]\nlet inferredNumbers = [1, 2, 3]; // inferred as number[]\n\n// Readonly array (tidak bisa diubah)\nlet readonlyNames: readonly string[] = [\"Budi\", \"Ani\"];\n// readonlyNames.push(\"Siti\"); // Error: readonly array\n",
     "quiz": {
-      "question": "Apa konsep utama dari Array dan Tuple?",
+      "question": "Dideklarasikan: let pasangan: [string, number] = [\"umur\", 25]; Apa yang terjadi bila ditulis pasangan = [25, \"umur\"]?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Tidak error, karena tuple memeriksa tipe anggotanya tanpa peduli urutan",
+        "Error, karena tuple menetapkan tipe untuk setiap posisi: posisi pertama harus string dan kedua number",
+        "Tidak error, karena array dan tuple sepenuhnya setara di TypeScript",
+        "Error hanya muncul saat runtime ketika elemen diakses"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Tuple berbeda dari array biasa: jumlah elemen dan tipe tiap posisinya tetap. [string, number] menuntut elemen pertama string dan kedua number, jadi membalik urutannya adalah error kompilasi — inilah yang membuat tuple cocok untuk data terstruktur sederhana seperti pasangan kunci-nilai."
     }
   },
   {
@@ -464,17 +464,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L04.md",
-    "code": "// TypeScript: Enum dan Named Constants\nconst lessonTopic: string = \"Enum dan Named Constants\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Numeric enum - auto-increment dari 0\nenum Direction {\nNorth, // 0\nEast,  // 1\nSouth, // 2\nWest   // 3\n}\n\nlet heading: Direction = Direction.North;\nconsole.log(heading); // 0\nconsole.log(Direction[0]); // \"North\" (reverse mapping)\n\n// Numeric enum dengan nilai awal manual\nenum Status {\nPending = 1,\nApproved,\nRejected // 3 (auto-increment dari 2)\n}\n\nlet s: Status = Status.Approved; // 2\n",
     "quiz": {
-      "question": "Apa konsep utama dari Enum dan Named Constants?",
+      "question": "Diberikan enum Arah { Utara, Timur, Selatan, Barat } Berapa nilai Arah.Utara dan Arah.Barat?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Utara = 1 dan Barat = 4, karena enum selalu mulai dari 1",
+        "Utara = \"Utara\" dan Barat = \"Barat\", karena enum menyimpan nama anggotanya",
+        "Utara = 0 dan Barat = 3, karena enum numerik mulai dari 0 dan naik satu per anggota",
+        "Tidak dapat ditentukan karena nilai enum bersifat acak"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Enum numerik TypeScript secara default memberi nilai 0 ke anggota pertama lalu menaikkan satu untuk anggota berikutnya, sehingga Utara=0, Timur=1, Selatan=2, Barat=3. Nilai awal bisa diubah manual, misalnya Utara = 1, dan anggota berikutnya akan menyesuaikan."
     }
   },
   {
@@ -488,17 +488,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L04.md",
-    "code": "// TypeScript: Nullable Types & Optional Chaining\nconst lessonTopic: string = \"Nullable Types & Optional Chaining\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// string bisa berupa string atau null\nlet name: string | null;\nname = \"Alice\";\nname = null;\n\n// number bisa berupa number atau undefined\nlet age: number | undefined;\nage = 25;\nage = undefined;\n\n// Gabungkan keduanya\nlet email: string | null | undefined;\n",
     "quiz": {
-      "question": "Apa konsep utama dari Nullable Types & Optional Chaining?",
+      "question": "Dengan strictNullChecks aktif, apa hasil dari ekspresi user?.alamat?.kota bila user bernilai null?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "undefined — rantai akses berhenti aman di titik yang null tanpa melempar error",
+        "TypeError saat runtime karena membaca properti dari null",
+        "Error kompilasi, karena optional chaining tidak diizinkan pada nilai yang mungkin null",
+        "String kosong \"\" sebagai nilai bawaan"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Optional chaining (?.) adalah fitur JavaScript yang juga didukung TypeScript: bila nilai di sebelah kiri ?. adalah null atau undefined, seluruh ekspresi langsung menghasilkan undefined tanpa melanjutkan akses properti. Ini pasangan alami strictNullChecks yang memaksa kita menangani kemungkinan null secara eksplisit."
     }
   },
   {
@@ -512,17 +512,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L06.md",
-    "code": "// TypeScript: Type Assertions (Type Casting)\nconst lessonTopic: string = \"Type Assertions (Type Casting)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dua sintaks type assertion (setara)\nlet someValue: unknown = \"hello\";\n\n// Sintaks 1: \"as\" (rekomendasi)\nlet strLength1: number = (someValue as string).length;\n\n// Sintaks 2: angle-bracket (hindari jika pakai JSX)\nlet strLength2: number = (<string>someValue).length;\n\n// Keduanya sama - pilih salah satu konsisten\nconsole.log(strLength1, strLength2); // 5, 5\n\n// Type assertion tidak mengubah nilai runtime\nlet mixed: unknown = 123;\nlet asString: string = mixed as string;\n// Runtime: asString adalah number 123, tapi TypeScript anggap string\n// asString.length akan error di runtime! (123 tidak punya length)\n",
     "quiz": {
-      "question": "Apa konsep utama dari Type Assertions (Type Casting)?",
+      "question": "Apa yang sebenarnya dilakukan type assertion seperti const el = input as HTMLInputElement?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Mengonversi nilai input menjadi objek HTMLInputElement saat runtime",
+        "Memvalidasi struktur input dan melempar error bila tidak cocok",
+        "Menyalin nilai input ke objek baru bertipe HTMLInputElement",
+        "Tidak mengubah apa pun saat runtime; assertion hanya memberi tahu compiler untuk memperlakukan nilai itu sebagai tipe tersebut"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Type assertion (as, atau sintaks <Tipe> di file .ts) murni instruksi compile-time: tidak ada konversi, salinan, atau pemeriksaan runtime. Karena itu assertion yang keliru berbahaya — compiler percaya begitu saja. Untuk data eksternal, validasi runtime atau unknown + narrowing jauh lebih aman."
     }
   },
   {
@@ -536,17 +536,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L03.md",
-    "code": "// TypeScript: Function Types & Anotasi\nconst lessonTopic: string = \"Function Types & Anotasi\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Function type: (number, number) => number\ntype BinaryOperation = (a: number, b: number) => number;\n\nconst add: BinaryOperation = (a, b) => a + b;\nconst multiply: BinaryOperation = (a, b) => a * b;\n",
     "quiz": {
-      "question": "Apa konsep utama dari Function Types & Anotasi?",
+      "question": "Diberikan: let hitung: (a: number, b: number) => number; lalu hitung = (a, b) => \"hasil\"; Apa kata TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Diterima, karena string dapat dikonversi ke number secara implisit",
+        "Error, karena function type tersebut menuntut kembalian number sedangkan fungsi mengembalikan string",
+        "Diterima, karena function type hanya memeriksa parameter",
+        "Error karena nama fungsi harus sama dengan nama variabelnya"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Function type menetapkan kontrak lengkap: tipe parameter dan tipe kembalian. Mengembalikan string dari fungsi yang dinyatakan mengembalikan number melanggar kontrak itu, dan tsc menandainya sebagai error. Function type seperti ini umum dipakai untuk callback dan variabel penampung fungsi."
     }
   },
   {
@@ -560,17 +560,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L07.md",
-    "code": "// TypeScript: Arrow Functions & Return Types\nconst lessonTopic: string = \"Arrow Functions & Return Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Regular function\nfunction add(a: number, b: number): number {\nreturn a + b;\n}\n\n// Arrow function (explicit return)\nconst addArrow = (a: number, b: number): number => {\nreturn a + b;\n};\n\n// Arrow function (implicit return, single expression)\nconst addShort = (a: number, b: number): number => a + b;\n\n// Single parameter bisa tanpa parentheses\nconst square = (x: number): number => x * x;\n",
     "quiz": {
-      "question": "Apa konsep utama dari Arrow Functions & Return Types?",
+      "question": "Perhatikan kode: const angka = [1, 2, 3]; const dobel = angka.map(n => n * 2); Apa tipe dobel dan bagaimana parameter n memperoleh tipenya?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "number[], dan parameter n wajib dianotasi manual karena arrow function tidak bisa di-infer",
+        "any[], karena arrow function selalu menghasilkan any",
+        "number[], karena parameter n disimpulkan bertipe number dari konteks pemanggilan map pada array number",
+        "Error, karena arrow function tanpa anotasi return type tidak diizinkan"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Ini contextual typing: TypeScript melihat bahwa map mengharapkan callback (value: number, ...) => ..., sehingga tipe parameter callback disimpulkan dari konteksnya. Hasilnya, dobel berisi number[] tanpa perlu satu pun anotasi manual."
     }
   },
   {
@@ -584,17 +584,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L06.md",
-    "code": "// TypeScript: Optional dan Default Parameters\nconst lessonTopic: string = \"Optional dan Default Parameters\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Parameter 'greeting' adalah optional\nfunction greet(name: string, greeting?: string): string {\nconst g = greeting || \"Hello\";\nreturn `${g}, ${name}!`;\n}\n\ngreet(\"Alice\");                // \"Hello, Alice!\"\ngreet(\"Bob\", \"Hi\");         // \"Hi, Bob!\"\n",
     "quiz": {
-      "question": "Apa konsep utama dari Optional dan Default Parameters?",
+      "question": "Apa yang terjadi pada deklarasi function daftar(nama?: string, umur: number) {}?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Error: A required parameter cannot follow an optional parameter",
+        "Tidak error; parameter wajib boleh berada setelah parameter opsional",
+        "Tidak error; b otomatis ikut menjadi opsional",
+        "Error hanya terjadi bila fungsi dipanggil dengan satu argumen"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Aturan urutan parameter TypeScript (dan JavaScript): parameter wajib tidak boleh mengikuti parameter opsional, karena pemanggil tidak bisa 'melompati' argumen tengah. Solusinya: pindahkan parameter opsional ke akhir, atau buat parameter sebelumnya juga opsional/beri nilai default."
     }
   },
   {
@@ -608,17 +608,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L06.md",
-    "code": "// TypeScript: Rest Parameters dan Spread Syntax\nconst lessonTopic: string = \"Rest Parameters dan Spread Syntax\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Function dengan rest parameter\nfunction sum(...nums: number[]): number {\nreturn nums.reduce((a, b) => a + b, 0);\n}\n\nsum(1, 2, 3);  // 6\nsum();            // 0\n",
     "quiz": {
-      "question": "Apa konsep utama dari Rest Parameters dan Spread Syntax?",
+      "question": "Fungsi jumlahkan(...angka) harus menerima sejumlah bebas argumen number dan menjumlahkannya. Anotasi rest parameter yang benar adalah...",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "...angka: number, karena setiap argumen diperlakukan satu per satu",
+        "...angka: any, karena jumlah argumen tidak diketahui",
+        "...angka: [number], karena rest parameter adalah tuple tetap",
+        "...angka: number[], karena rest parameter mengumpulkan semua argumen sisa menjadi array"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Rest parameter mengumpulkan sisa argumen menjadi sebuah array, jadi tipenya harus tipe array dari elemen yang diterima — number[] untuk argumen angka. Ia juga wajib menjadi parameter terakhir dan hanya boleh ada satu dalam sebuah fungsi."
     }
   },
   {
@@ -632,17 +632,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L02.md",
-    "code": "// TypeScript: Function Overloads\nconst lessonTopic: string = \"Function Overloads\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Overload signatures\nfunction greet(name: string): string;\nfunction greet(name: string, age: number): string;\n\n// Implementation signature (harus comprehensive)\nfunction greet(name: string, age?: number): string {\nif (age !== undefined) {\nreturn `Hello ${name}, you are ${age} years old!`;\n}\nreturn `Hello ${name}!`;\n}\n\n// Penggunaan\nconst msg1 = greet(\"Alice\");           // string\nconst msg2 = greet(\"Bob\", 25);      // string\n// greet(\"Charlie\", \"old\"); // ❌ Type error: string bukan number\n",
     "quiz": {
-      "question": "Apa konsep utama dari Function Overloads?",
+      "question": "Dalam function overloads TypeScript, pernyataan mana yang benar tentang implementation signature?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Signature implementasi boleh dipanggil langsung selama tipenya cocok",
+        "Overload hanya berlaku untuk method class, tidak untuk function biasa",
+        "Pemanggil hanya dapat memakai overload signature; implementation signature tidak terlihat dari luar",
+        "Semua signature overload harus memiliki jumlah parameter yang sama"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Pola overload di TypeScript: tulis beberapa overload signature (yang terlihat oleh pemanggil), lalu satu implementation signature yang cukup longgar untuk menangani semuanya. Pemanggil hanya mencocokkan overload signature; signature implementasi tidak dapat dipanggil langsung — inilah jebakan yang sering membingungkan pemula."
     }
   },
   {
@@ -656,17 +656,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L05.md",
-    "code": "// TypeScript: OmitThisParameter & Parameter Utilities\nconst lessonTopic: string = \"OmitThisParameter & Parameter Utilities\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Fungsi dengan parameter \"this\" eksplisit:\nfunction sapa(this: { nama: string }, sapaan: string): string {\n  return `${sapaan}, ${this.nama}`;\n}\n\ntype TanpaThis = OmitThisParameter<typeof sapa>;\n// (sapaan: string) => string — parameter \"this\" sudah dihapus\n\nconst sapaBebas: TanpaThis = (sapaan) => `${sapaan}, dunia`;\n",
     "quiz": {
-      "question": "Apa konsep utama dari OmitThisParameter & Parameter Utilities?",
+      "question": "Untuk apa utility type OmitThisParameter<T> digunakan?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menghapus parameter pertama dari sebuah function type",
+        "Menghapus tipe parameter this dari function type agar hasilnya dapat di-assign ke tipe fungsi tanpa konteks this",
+        "Menghitung jumlah parameter sebuah fungsi",
+        "Mengubah function type menjadi tipe nilai kembaliannya"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Fungsi dengan parameter this eksplisit membawa tipe this dalam function type-nya, sehingga tidak bisa diberikan ke variabel bertipe fungsi polos tanpa konteks this. OmitThisParameter menghapus tipe this itu dari function type, menghasilkan tipe yang aman di-assign ke penampung fungsi biasa."
     }
   },
   {
@@ -680,17 +680,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L01.md",
-    "code": "// TypeScript: Parameters & ConstructorParameters Types\nconst lessonTopic: string = \"Parameters & ConstructorParameters Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "function buatPengguna(nama: string, umur: number, aktif: boolean) {\n  return { nama, umur, aktif };\n}\n\n// Parameters mengambil tipe argumen sebagai tuple:\ntype ArgumenBuat = Parameters<typeof buatPengguna>;\n// [nama: string, umur: number, aktif: boolean]\n\nconst argumen: ArgumenBuat = [\"Budi\", 25, true];\nconst pengguna = buatPengguna(...argumen);\n",
     "quiz": {
-      "question": "Apa konsep utama dari Parameters & ConstructorParameters Types?",
+      "question": "Apa perbedaan Parameters<T> dan ConstructorParameters<T>?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Parameters mengambil tipe parameter fungsi sebagai tuple; ConstructorParameters mengambil tipe parameter constructor sebuah class",
+        "Keduanya mengembalikan tipe nilai kembalian fungsi",
+        "Parameters hanya bekerja pada arrow function",
+        "ConstructorParameters mengambil nama method dari sebuah class"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Parameters<T> mengekstrak tipe argumen fungsi sebagai tuple — di sini [a: number, b: string] — sehingga tipe itu bisa dipakai ulang, misalnya untuk membuat wrapper. Pasangannya untuk class adalah ConstructorParameters<T>, yang melakukan hal yang sama terhadap parameter constructor."
     }
   },
   {
@@ -704,17 +704,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L05.md",
-    "code": "// TypeScript: Union Types (|)\nconst lessonTopic: string = \"Union Types (|)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Union type dengan dua tipe\nlet value: string | number;\nvalue = \"hello\";  // OK\nvalue = 42;       // OK\nvalue = true;      // Error: boolean tidak termasuk dalam union\n",
     "quiz": {
-      "question": "Apa konsep utama dari Union Types (|)?",
+      "question": "Diberikan: function cetakId(id: string | number) { return id.toUpperCase(); } Apa yang dikatakan TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Berhasil, karena string adalah anggota union-nya",
+        "Berhasil, karena TypeScript mencoba menjalankan method pada tipe yang cocok saat runtime",
+        "Error, karena toUpperCase tidak tersedia pada seluruh anggota union — number tidak memilikinya",
+        "Error hanya muncul bila nilai id ternyata number saat runtime"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Inilah inti bekerja dengan union: anggota union hanya boleh memakai operasi yang aman untuk SEMUA anggotanya. Karena toUpperCase tidak ada di number, TypeScript menolaknya; solusinya mempersempit tipe dulu, misalnya if (typeof id === \"string\") { id.toUpperCase(); }."
     }
   },
   {
@@ -728,17 +728,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L08.md",
-    "code": "// TypeScript: Intersection Types (&)\nconst lessonTopic: string = \"Intersection Types (&)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Intersection dari dua interface\ninterface Named {\nname: string;\n}\n\ninterface  Aged {\nage: number;\n}\n\n// Person memiliki properti dari Named & Aged\ntype Person = Named & Aged;\n\nlet user: Person = {\nname: \"Alice\",\nage: 30\n// OK - memiliki kedua properti\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Intersection Types (&)?",
+      "question": "Jika type Gabungan = A & B, syarat apa yang harus dipenuhi sebuah nilai agar bertipe Gabungan?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Objek harus memiliki semua properti dari A sekaligus semua properti dari B",
+        "Objek cukup memiliki properti A saja atau properti B saja",
+        "Objek hanya boleh memiliki properti yang muncul di kedua tipe",
+        "Tipe A & B selalu menghasilkan never"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Intersection menggabungkan anggota dari semua tipe yang digabung: nilai bertipe A & B wajib memiliki properti A sekaligus properti B. Ini berbeda dengan union (salah satu) dan sering dipakai untuk mencampur beberapa bentuk objek menjadi satu tipe lengkap."
     }
   },
   {
@@ -752,17 +752,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L05.md",
-    "code": "// TypeScript: Type Aliases (type keyword)\nconst lessonTopic: string = \"Type Aliases (type keyword)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Alias untuk primitive type\ntype UserId = number;\ntype Username = string;\n\nlet id: UserId = 123;\nlet name: Username = \"alice\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Type Aliases (type keyword)?",
+      "question": "Pernyataan mana yang benar tentang type alias dibandingkan interface?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Type alias hanya boleh dipakai untuk tipe objek",
+        "Type alias dapat menamai tipe apa pun termasuk union dan primitif, sedangkan interface hanya mendeskripsikan bentuk objek",
+        "Interface dapat menamai union types sama seperti type alias",
+        "Type alias dan interface dapat dipertukarkan dalam semua situasi tanpa perbedaan"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Type alias memberi nama untuk tipe apa pun — primitif, union, tuple, maupun objek. Interface dibatasi untuk bentuk objek (dan fungsi). Kelebihan interface adalah declaration merging dan extends yang natural; kelebihan alias adalah fleksibilitasnya untuk union dan tipe non-objek."
     }
   },
   {
@@ -776,17 +776,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L07.md",
-    "code": "// TypeScript: Type Guards dan Type Narrowing\nconst lessonTopic: string = \"Type Guards dan Type Narrowing\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "function printValue(value: string | number) {\nif (typeof value === \"string\") {\n// TypeScript mempersempit (narrowing) tipe value menjadi string di sini\nconsole.log(value.toUpperCase());  // OK\n} else {\n// Di sini value adalah number\nconsole.log(value.toFixed(2));  // OK\n}\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Type Guards dan Type Narrowing?",
+      "question": "Agar fungsi function adalahIkan(pet: Ikan | Burung) dapat dipakai TypeScript untuk mempersempit tipe di dalam if, apa yang harus ditulis pada tipe kembaliannya?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Fungsi harus ditulis sebagai arrow function",
+        "Parameter pet harus bertipe Ikan sejak awal",
+        "Fungsi harus melempar error bila bukan Ikan",
+        "Return type fungsi harus ditulis sebagai type predicate: pet is Ikan"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "(pet): pet is Ikan adalah type predicate: fungsi boolean biasa yang meyakinkan compiler bahwa bila hasilnya true, nilai tersebut bertipe Ikan. Tanpa predicate itu, narrowing tidak terjadi dan akses .berenang() akan ditolak compiler."
     }
   },
   {
@@ -800,17 +800,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L02.md",
-    "code": "// TypeScript: Discriminated Unions & Advanced Narrowing\nconst lessonTopic: string = \"Discriminated Unions & Advanced Narrowing\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "type Shape = 'circle' | 'square' | 'triangle';\n\nfunction describe(shape: Shape) {\nswitch (shape) {\ncase 'circle':\n// shape = 'circle' di sini\nreturn \"Lingkaran\";\ncase 'square':\n// shape = 'square'\nreturn \"Persegi\";\ncase 'triangle':\n// shape = 'triangle'\nreturn \"Segitiga\";\n}\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Discriminated Unions & Advanced Narrowing?",
+      "question": "Pada discriminated union type Bentuk = { kind: \"lingkaran\"; r: number } | { kind: \"persegi\"; sisi: number }, sebuah switch (bentuk.kind) diakhiri default yang men-assign bentuk ke variabel bertipe never. Apa gunanya pola ini?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Nilai di blok default bertipe any",
+        "Nilai di blok default bertipe never bila semua varian sudah ditangani, sehingga varian baru yang terlewat akan memicu error kompilasi",
+        "Blok default tidak dapat dijangkau sehingga selalu diabaikan compiler",
+        "Discriminated union mengharuskan properti pembeda bertipe number"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Pola exhaustive check: setelah semua varian discriminated union ditangani, blok default menerima nilai yang tipenya menyempit menjadi never. Bila kelak ada varian baru yang belum ditangani, assignment ke never langsung menjadi error kompilasi — pola ini menjaga switch tetap lengkap dan aman."
     }
   },
   {
@@ -824,17 +824,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L07.md",
-    "code": "// TypeScript: Optional dan Readonly Properties\nconst lessonTopic: string = \"Optional dan Readonly Properties\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface User {\nid: number;\nname: string;\nemail?: string;  // opsional\n}\n\n// OK - email tidak harus ada\nconst user1: User = { id: 1, name: \"Alice\" };\n\n// OK - email juga bisa ada\nconst user2: User = { id: 2, name: \"Bob\", email: \"bob@example.com\" };\n",
     "quiz": {
-      "question": "Apa konsep utama dari Optional dan Readonly Properties?",
+      "question": "Apa efek modifier readonly pada properti class/interface di TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Properti tidak bisa dibaca dari luar class",
+        "Nilai properti dibekukan saat runtime seperti Object.freeze",
+        "Assignment ulang di luar constructor menjadi error kompilasi, tetapi penegakan ini hanya ada di level tipe (tidak ada di JavaScript hasil emit)",
+        "Properti menjadi private dan hilang dari hasil kompilasi"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "readonly adalah penanda compile-time: assignment ke properti readonly di luar constructor akan dilaporkan sebagai error oleh tsc, misalnya 'Cannot assign to 'id' because it is a read-only property'. Namun setelah kompilasi, JavaScript hasil emit tidak lagi menegakkannya (beda dengan Object.freeze yang bekerja di runtime)."
     }
   },
   {
@@ -848,17 +848,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L02.md",
-    "code": "// TypeScript: Index Signatures pada Object\nconst lessonTopic: string = \"Index Signatures pada Object\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dictionary dengan string keys dan number values\ninterface Dictionary {\n[key: string]: number;\n}\n\nconst dict: Dictionary = {\none: 1,\ntwo: 2,\n\"three\": 3\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Index Signatures pada Object?",
+      "question": "Apa arti deklarasi type Kamus = { [kunci: string]: number }?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Semua properti objek itu berkunci string dan bernilai number; properti bernama pun harus tunduk pada pola yang sama",
+        "Hanya properti pertama yang diperiksa, sisanya bebas",
+        "Kunci objek harus berupa number dan nilainya string",
+        "Index signature membuat objek menjadi array yang dapat diindeks dengan angka saja"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Index signature menyatakan semua properti objek mengikuti pola kunci-nilai tertentu: kunci string dengan nilai number. Konsekuensinya, properti bernama yang dideklarasikan secara eksplisit juga harus sesuai — properti string di dalam objek itu akan melanggar index signature-nya."
     }
   },
   {
@@ -872,17 +872,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L06.md",
-    "code": "// TypeScript: Interface Dasar\nconst lessonTopic: string = \"Interface Dasar\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Interface untuk User\ninterface User {\nid: number;\nname: string;\nemail: string;\nisActive: boolean;\n}\n\n// Object yang sesuai dengan interface User\nconst user: User = {\nid: 1,\nname: \"Alice\",\nemail: \"alice@example.com\",\nisActive: true\n};  // OK\n\n// Object tanpa properti 'email' akan error\n// const badUser: User = { id: 2, name: \"Bob\", isActive: false }; // Error\n",
     "quiz": {
-      "question": "Apa konsep utama dari Interface Dasar?",
+      "question": "Sebuah objek bisa diberikan ke parameter bertipe `interface Point { x: number; y: number }` tanpa class pembuatnya menuliskan `implements Point`. Mengapa hal itu bisa terjadi di TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena TypeScript memakai nominal typing seperti Java, sehingga nama tipe tidak penting",
+        "Karena TypeScript memakai structural typing: kecocokan ditentukan oleh bentuk/properti yang dimiliki objek, bukan oleh nama tipe atau deklarasi eksplisit",
+        "Karena semua interface otomatis berubah menjadi `any` saat kompilasi",
+        "Karena kata kunci `implements` hanya wajib untuk interface yang memiliki method"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "TypeScript menggunakan structural typing (duck typing): objek dianggap cocok dengan sebuah interface jika ia memiliki semua properti dan method yang disyaratkan, tanpa perlu deklarasi `implements`. Kata kunci `implements` pada class bersifat opsional dan hanya berfungsi sebagai pemeriksaan tambahan oleh compiler, bukan syarat kecocokan tipe."
     }
   },
   {
@@ -896,17 +896,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L07.md",
-    "code": "// TypeScript: Interface vs Type Alias\nconst lessonTopic: string = \"Interface vs Type Alias\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Interface can be merged\ninterface User {\nid: number;\n}\n\ninterface User {\nname: string;\nemail: string;\n}\n\n// Merged result: { id: number; name: string; email: string; }\nconst user: User = { id: 1, name: \"Alice\", email: \"alice@example.com\" };\n",
     "quiz": {
-      "question": "Apa konsep utama dari Interface vs Type Alias?",
+      "question": "Manakah pernyataan yang BENAR tentang mapped type seperti `type BooleanFlags<T> = { [K in keyof T]: boolean }`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Mapped type dapat dideklarasikan di dalam interface dengan sintaks yang sama persis",
+        "Mapped type adalah fitur runtime JavaScript untuk mengubah objek",
+        "Interface dan type alias sama-sama dapat mendeklarasikan mapped type",
+        "Mapped type hanya dapat dibuat dengan type alias; interface tidak mendukung sintaks `[K in keyof T]`"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Mapped type adalah konstruksi level-tipe yang hanya bisa ditulis sebagai type alias. Interface hanya mendeklarasikan anggota secara eksplisit satu per satu dan tidak mendukung iterasi kunci dengan sintaks `[K in keyof T]`. Inilah salah satu perbedaan kemampuan nyata antara interface dan type alias, selain union type yang juga hanya bisa dibuat dengan type alias."
     }
   },
   {
@@ -920,17 +920,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L08.md",
-    "code": "// TypeScript: Extending Interfaces dan Types\nconst lessonTopic: string = \"Extending Interfaces dan Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface Animal {\nname: string;\nage: number;\n}\n\ninterface Mammal extends Animal {\nhasFur: boolean;\ngiveBirth(): void;\n}\n\n// Mammal memiliki semua properti dari Animal + properti tambahan\nconst dog: Mammal = {\nname: \"Rex\",\nage: 3,\nhasFur: true,\ngiveBirth: () => console.log(\"puppy\")\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Extending Interfaces dan Types?",
+      "question": "Diberikan `interface Base { id: number }`. Apa yang terjadi pada kode `interface Derived extends Base { id: string }`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Error: tipe properti pada interface turunan harus kompatibel (assignable) dengan tipe properti pada base interface",
+        "Tidak error; interface turunan bebas menimpa tipe properti dengan tipe apa pun",
+        "Tidak error; `string` dianggap supertype dari `number`",
+        "Tidak error selama interface turunan menambahkan minimal satu properti baru"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Saat meng-extends interface, properti yang dideklarasikan ulang harus bertipe kompatibel dengan properti di base interface — dalam praktiknya harus merupakan subtype dari tipe aslinya (misalnya `number` menjadi literal `42` diperbolehkan). Mengubah `id: number` menjadi `id: string` akan memicu error karena `string` tidak assignable ke `number`."
     }
   },
   {
@@ -944,17 +944,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L07.md",
-    "code": "// TypeScript: Declaration Merging pada Interface\nconst lessonTopic: string = \"Declaration Merging pada Interface\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dua deklarasi interface dengan nama sama = satu interface gabungan\ninterface AppConfig {\n  host: string;\n  port: number;\n}\n\ninterface AppConfig {\n  debug: boolean; // ditambahkan lewat declaration merging\n}\n\nconst config: AppConfig = {\n  host: \"localhost\",\n  port: 3000,\n  debug: true, // wajib ada: hasil merging menuntut semua properti\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Declaration Merging pada Interface?",
+      "question": "Satu file mendeklarasikan `interface User { id: number }` dan file lain dalam scope yang sama mendeklarasikan lagi `interface User { role: string }`. Apa hasilnya?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Error duplicate identifier, sama seperti jika dilakukan pada type alias",
+        "Deklarasi kedua menimpa deklarasi pertama sehingga hanya `role` yang tersisa",
+        "Kedua deklarasi digabung (declaration merging) sehingga `User` memiliki properti `id` dan `role`",
+        "Hanya deklarasi pertama yang dipakai dan sisanya diabaikan compiler"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Interface mendukung declaration merging: beberapa deklarasi interface bernama sama dalam scope yang sama digabungkan menjadi satu interface berisi seluruh anggota dari semua deklarasi. Fitur inilah yang memungkinkan module augmentation, misalnya menambahkan properti `user` ke interface `Request` milik Express. Type alias tidak mendukung hal ini — mendefinisikan ulang type alias bernama sama akan menghasilkan error duplicate identifier."
     }
   },
   {
@@ -968,17 +968,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L03.md",
-    "code": "// TypeScript: Readonly dan Static Properties\nconst lessonTopic: string = \"Readonly dan Static Properties\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "class User {\nreadonly id: number;\nname: string;\n\nconstructor(id: number, name: string) {\nthis.id = id;   // OK - first assignment\nthis.name = name;\n}\n}\n\nconst user = new User(1, \"Alice\");\nconsole.log(user.id);   // 1\n// user.id = 2;      // Error - readonly, cannot reassign\nuser.name = \"Bob\";   // OK - not readonly\n",
     "quiz": {
-      "question": "Apa konsep utama dari Readonly dan Static Properties?",
+      "question": "Diberikan `class HttpStatus { static readonly OK = 200; }`. Manakah pernyataan yang benar tentang `OK`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Nilainya dapat dibaca lewat instance, misalnya `new HttpStatus().OK`",
+        "Ia hanya dapat diakses lewat nama class (`HttpStatus.OK`) dan tidak dapat diubah setelah inisialisasi",
+        "`HttpStatus.OK = 201` tetap valid karena member static bersifat global dan mutable",
+        "Properti static otomatis disalin menjadi properti milik setiap instance"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Member `static` adalah milik class itu sendiri, bukan milik instance, sehingga hanya bisa diakses melalui nama class dan mengaksesnya lewat instance akan error. Kombinasi dengan `readonly` membuatnya menjadi konstanta class: dapat dibaca dari mana saja lewat `HttpStatus.OK`, tetapi assignment ulang seperti `HttpStatus.OK = 201` dilarang."
     }
   },
   {
@@ -992,17 +992,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L03.md",
-    "code": "// TypeScript: Indexed Access Types\nconst lessonTopic: string = \"Indexed Access Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface Person {\nname: string;\nage: number;\nisActive: boolean;\n}\n\n// Ambil tipe dari properti 'name'\ntype NameType = Person['name'];  // string\n\n// Ambil tipe dari properti 'age'\ntype AgeType = Person['age'];   // number\n\n// Bisa juga dengan variabel string (jika known at compile time)\ntype Prop = Person['isActive'];  // boolean\n",
     "quiz": {
-      "question": "Apa konsep utama dari Indexed Access Types?",
+      "question": "Diberikan `interface Person { name: string; age: number; isActive: boolean }`. Tipe apa yang dihasilkan oleh indexed access type `Person[keyof Person]`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "\"name\" | \"age\" | \"isActive\"",
+        "Person",
+        "string | number | boolean",
+        "never"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "`keyof Person` menghasilkan union nama kunci: `\"name\" | \"age\" | \"isActive\"`. Menggunakannya sebagai indeks pada indexed access type `Person[keyof Person]` memetakan setiap kunci ke tipe nilainya masing-masing, sehingga hasilnya adalah union tipe semua properti: `string | number | boolean`. Pilihan pertama adalah hasil `keyof` saja, tanpa indexed access."
     }
   },
   {
@@ -1016,17 +1016,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L05.md",
-    "code": "// TypeScript: Record, Tuple & Readonly Tuple\nconst lessonTopic: string = \"Record, Tuple & Readonly Tuple\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "type Hari = \"senin\" | \"selasa\" | \"rabu\" | \"kamis\" | \"jumat\";\n\n// Record dengan union keys: SEMUA kunci wajib ada\nconst jadwalPiket: Record<Hari, string> = {\n  senin: \"Budi\",\n  selasa: \"Sari\",\n  rabu: \"Andi\",\n  kamis: \"Rina\",\n  jumat: \"Joko\",\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Record, Tuple & Readonly Tuple?",
+      "question": "Apa yang terjadi pada kode berikut?\n\nconst roles: Record<\"admin\" | \"user\" | \"guest\", boolean> = { admin: true, user: false };",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Valid; kunci yang hilang otomatis dianggap bernilai `undefined`",
+        "Valid; Record memperlakukan semua kunci sebagai opsional seperti Partial",
+        "Error hanya jika opsi strict pada tsconfig dimatikan",
+        "Error: properti 'guest' tidak ada — Record dengan union kunci literal mewajibkan semua kunci terisi"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "`Record<K, T>` membangun tipe objek yang wajib memiliki setiap kunci dalam union `K`. Karena kunci `\"guest\"` tidak disediakan, TypeScript melaporkan error missing property. Berbeda dengan `Record<string, boolean>` yang kuncinya bebas, union kunci literal pada Record berfungsi seperti daftar kunci yang lengkap dan wajib — cocok untuk lookup table dan feature flags yang harus terisi semua."
     }
   },
   {
@@ -1040,17 +1040,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L02.md",
-    "code": "// TypeScript: Class Dasar & Instansiasi\nconst lessonTopic: string = \"Class Dasar & Instansiasi\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "class Person {\n// Properties dengan type annotations\npublic name: string;\npublic age: number;\nprivate id: number;\n\n// Constructor untuk inisialisasi\nconstructor(name: string, age: number, id: number) {\nthis.name = name;\nthis.age = age;\nthis.id = id;\n}\n\n// Method\npublic greet(): void {\nconsole.log(`Hello, I'm ${this.name}`);\n}\n}\n\n// Membuat instance\nconst person = new Person(\"Alice\", 30, 1001);\nperson.greet(); // Output: Hello, I'm Alice\nconsole.log(person.name); // OK - public\n// console.log(person.id); // Error - private\n",
     "quiz": {
-      "question": "Apa konsep utama dari Class Dasar & Instansiasi?",
+      "question": "Dalam TypeScript, nama sebuah class seperti `Person` dapat digunakan dalam dua peran sekaligus. Apa kedua peran tersebut?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Sebagai interface dan sebagai enum",
+        "Sebagai namespace dan sebagai module",
+        "Sebagai nilai (fungsi konstruktor untuk membuat instance dengan `new`) dan sebagai tipe (tipe dari instance-nya)",
+        "Sebagai tipe primitif dan sebagai tipe objek"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Setiap deklarasi class di TypeScript menghasilkan dua hal sekaligus: sebuah nilai berupa fungsi konstruktor yang dipakai dengan `new`, dan sebuah tipe yang merepresentasikan bentuk instance-nya. Itulah sebabnya kita bisa menulis `const p: Person = new Person(...)` — `Person` di sebelah kiri adalah tipe instance, sedangkan `Person` di sebelah kanan adalah nilai konstruktor."
     }
   },
   {
@@ -1064,17 +1064,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L02.md",
-    "code": "// TypeScript: Access Modifiers: public, private, protected\nconst lessonTopic: string = \"Access Modifiers: public, private, protected\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "class User {\n// Implicitly public\nname: string;\npublic age: number;\n\nconstructor(name: string, age: number) {\nthis.name = name;\nthis.age = age;\n}\n\ngreet(): void {\nconsole.log(`Hello, I'm \\${this.name}`);\n}\n}\n\nconst user = new User(\"Alice\", 30);\nconsole.log(user.name); // OK - public\nconsole.log(user.age);  // OK - public\nuser.greet();          // OK - public\n",
     "quiz": {
-      "question": "Apa konsep utama dari Access Modifiers: public, private, protected?",
+      "question": "Apa yang terjadi pada member bertanda `private` di TypeScript setelah kode dikompilasi ke JavaScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Ia hanya ditegakkan saat pemeriksaan tipe; pada JavaScript hasil kompilasi member tersebut menjadi properti biasa (berbeda dengan `#field` JavaScript yang privat di runtime)",
+        "Ia otomatis diubah menjadi `#field` JavaScript agar tetap privat",
+        "Ia dihapus seluruhnya dari hasil kompilasi",
+        "Ia tetap tidak dapat diakses karena JavaScript mendukung kata kunci `private`"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Modifier `public`, `private`, dan `protected` di TypeScript hanya ada pada tahap pemeriksaan tipe dan terhapus (ter-erase) saat kompilasi, sehingga member `private` menjadi properti biasa pada JavaScript hasil kompilasi dan secara teknis masih bisa dijangkau, misalnya lewat notasi bracket. Ini berbeda dengan field `#nama` milik JavaScript murni yang benar-benar privat dan ditegakkan pada saat runtime."
     }
   },
   {
@@ -1088,17 +1088,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L05.md",
-    "code": "// TypeScript: Constructor Parameter Properties\nconst lessonTopic: string = \"Constructor Parameter Properties\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "class Person {\npublic name: string;\npublic age: number;\n\nconstructor(name: string, age: number) {\nthis.name = name;  // Manual assignment\nthis.age = age;    // Manual assignment\n}\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Constructor Parameter Properties?",
+      "question": "Pada kode `class User { constructor(public name: string, age: number) {} }`, apa status parameter `age`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menjadi properti `public` bernama `age`",
+        "Menjadi properti `private` bernama `age`",
+        "Menyebabkan error karena semua parameter konstruktor wajib diberi modifier",
+        "Hanya parameter konstruktor biasa — tidak menjadi properti class karena tidak diberi modifier atau `readonly`"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Parameter properties hanya terbentuk jika parameter konstruktor diberi modifier (`public`, `private`, `protected`) atau `readonly`. Parameter tanpa modifier hanyalah parameter biasa yang nilainya tersedia di dalam badan konstruktor, tetapi tidak otomatis menjadi properti instance — sehingga `user.age` pada contoh ini tidak ada sebagai properti."
     }
   },
   {
@@ -1112,17 +1112,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L04.md",
-    "code": "// TypeScript: Inheritance dengan extends dan super\nconst lessonTopic: string = \"Inheritance dengan extends dan super\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "class Animal {\nconstructor(protected name: string) {}\nmove(distance: number = 0): void {\nconsole.log(`\\${this.name} moved \\${distance}m`);\n}\n}\n\nclass Dog extends Animal {\nbark(): void {\nconsole.log(\"Woof! Woof!\");\n}\n}\n\nconst dog = new Dog(\"Buddy\");\ndog.move(10); // Inherited from Animal\ndog.bark(); // Dog's own method\n",
     "quiz": {
-      "question": "Apa konsep utama dari Inheritance dengan extends dan super?",
+      "question": "Di dalam constructor sebuah subclass, apa yang terjadi jika kita mengakses `this` sebelum memanggil `super()`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Tidak masalah; `super()` boleh dipanggil kapan saja di dalam constructor",
+        "Error kompilasi: `super()` harus dipanggil sebelum mengakses `this` pada derived class",
+        "Nilai `this` otomatis diisi oleh constructor parent tanpa perlu `super()`",
+        "Hanya error jika class parent tidak memiliki constructor"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Pada derived class yang memiliki constructor, `super()` wajib dipanggil sebelum `this` diakses dalam bentuk apa pun, karena instance bagian parent harus diinisialisasi lebih dulu. TypeScript menegakkan aturan ini saat kompilasi dengan error bahwa `super` harus dipanggil sebelum mengakses `this`. Aturan ini berasal dari semantik class JavaScript itu sendiri."
     }
   },
   {
@@ -1136,17 +1136,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L01.md",
-    "code": "// TypeScript: Abstract Classes dan Methods\nconst lessonTopic: string = \"Abstract Classes dan Methods\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "abstract class Animal {\nabstract makeSound(): void; // Abstract method - no body\n\nconstructor(protected name: string) {}\n\n// Concrete method - with implementation\nmove(): void {\nconsole.log(`\\${this.name} is moving`);\n}\n}\n\n// Error: Cannot create an instance of an abstract class.\n// const animal = new Animal(\"Generic\");\n\nclass Dog extends Animal {\nconstructor(name: string) {\nsuper(name);\n}\n\n// Must implement abstract method\nmakeSound(): void {\nconsole.log(\"Woof!\");\n}\n}\n\nconst dog = new Dog(\"Buddy\");\ndog.move();      // Inherited concrete method\ndog.makeSound(); // Implemented abstract method\n",
     "quiz": {
-      "question": "Apa konsep utama dari Abstract Classes dan Methods?",
+      "question": "Sebuah class konkret (bukan abstract) meng-extends abstract class, tetapi tidak mengimplementasikan satu abstract method dari parent-nya. Apa yang terjadi?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Tidak error; method yang hilang akan diisi implementasi kosong secara otomatis",
+        "Error hanya muncul saat runtime ketika method tersebut dipanggil",
+        "Error kompilasi — class tersebut harus mengimplementasikan semua abstract method, atau ikut dideklarasikan sebagai `abstract`",
+        "TypeScript mengubah class tersebut menjadi interface secara otomatis"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Class konkret yang mewarisi abstract class wajib mengimplementasikan seluruh abstract method dan abstract property dari parent-nya. Jika ada yang belum diimplementasikan, TypeScript memberikan error kompilasi. Satu-satunya jalan keluar adalah ikut mendeklarasikan subclass tersebut sebagai `abstract`, yang berarti ia juga tidak bisa diinstansiasi langsung."
     }
   },
   {
@@ -1160,17 +1160,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L05.md",
-    "code": "// TypeScript: Generic Functions Dasar\nconst lessonTopic: string = \"Generic Functions Dasar\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Without generics - using any (unsafe)\nfunction identity(arg: any): any {\nreturn arg;\n}\n\nconst result1 = identity(\"hello\"); // any - no type checking\nconst result2 = identity(100);     // any - no type checking\n\n// Or multiple overloads (tedious)\nfunction identityString(arg: string): string;\nfunction identityNumber(arg: number): number;\n// ... more overloads for each type\n",
     "quiz": {
-      "question": "Apa konsep utama dari Generic Functions Dasar?",
+      "question": "Fungsi `function identity<T>(arg: T): T` dipanggil dengan `identity(\"halo\")`. Apa tipe nilai kembaliannya, dan apa keunggulan pendekatan generik ini dibanding memakai `any`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "string — tipe argumen dan nilai kembali tetap terhubung, sehingga pemeriksaan tipe tetap bekerja penuh",
+        "any — hasilnya sama saja dengan memakai `any`, hanya sintaksnya berbeda",
+        "unknown — pemanggil wajib melakukan type assertion sebelum memakai hasilnya",
+        "T — type parameter tidak pernah ter-inferensikan otomatis dari argumen"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Dengan type parameter, TypeScript menginferensikan `T` sebagai `string` dari argumen `\"halo\"`, sehingga nilai kembaliannya diketahui bertipe `string` dan operasi yang tidak valid untuk string akan tertangkap saat kompilasi. Jika memakai `any`, hubungan antara tipe argumen dan tipe hasil hilang: hasilnya kembali menjadi `any` dan semua pemeriksaan tipe pada nilai tersebut dinonaktifkan."
     }
   },
   {
@@ -1184,17 +1184,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L04.md",
-    "code": "// TypeScript: Generic Constraints (extends)\nconst lessonTopic: string = \"Generic Constraints (extends)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Error: Property 'length' does not exist on type 'T'\n// because T could be anything (number, boolean, etc.)\nfunction logLength<T>(arg: T) {\n// console.log(arg.length); // Compile error!\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Generic Constraints (extends)?",
+      "question": "Diberikan `function logLength<T extends { length: number }>(arg: T): void`. Apa hasil pemanggilan `logLength(123)`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Berhasil, karena semua nilai di JavaScript memiliki properti `length`",
+        "Berhasil, karena constraint hanya berfungsi sebagai saran dokumentasi",
+        "Error kompilasi: `number` tidak memiliki properti `length` sehingga tidak memenuhi constraint",
+        "Error hanya muncul saat runtime ketika fungsi dijalankan"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Constraint `T extends { length: number }` membatasi type parameter hanya pada tipe yang memiliki properti `length` bertipe number, seperti string dan array. Tipe `number` tidak memiliki properti `length`, sehingga pemanggilan `logLength(123)` ditolak saat kompilasi. Justru inilah tujuan constraint: menjamin operasi di dalam fungsi (mengakses `.length`) aman untuk setiap tipe yang diterima."
     }
   },
   {
@@ -1208,17 +1208,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L06.md",
-    "code": "// TypeScript: Generic Interfaces dan Classes\nconst lessonTopic: string = \"Generic Interfaces dan Classes\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Generic interface untuk key-value stores\ninterface KeyValuePair<K, V> {\nkey: K;\nvalue: V;\n}\n\nconst stringNumberPair: KeyValuePair<string, number> = {\nkey: \"age\",\nvalue: 30\n};\n\nconst numberStringPair: KeyValuePair<number, string> = {\nkey: 1,\nvalue: \"one\"\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Generic Interfaces dan Classes?",
+      "question": "Mengapa method `static create<V>(...)` pada class generik `Pair<T, U>` harus mendeklarasikan type parameternya sendiri (`<V>`) dan tidak bisa memakai `T` milik class?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena method static tidak boleh bersifat generik sama sekali",
+        "Karena member static milik class itu sendiri, bukan instance, sehingga tidak dapat menggunakan type parameter level-instance seperti `T`",
+        "Karena nama `T` sudah dipakai JavaScript untuk keperluan lain",
+        "Karena method static hanya boleh mengembalikan `void`"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Type parameter class terikat pada instance: nilainya ditentukan saat instance dibuat. Member `static` bukan milik instance melainkan milik class itu sendiri, sehingga tidak dapat mereferensikan `T` atau `U` milik class. Karena itu method static generik harus mendeklarasikan type parameternya sendiri, seperti `<V>` pada `static create<V>`."
     }
   },
   {
@@ -1232,17 +1232,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L08.md",
-    "code": "// TypeScript: Default Type Parameters\nconst lessonTopic: string = \"Default Type Parameters\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Default T = string\nfunction create<T = string>(value: T): T {\nreturn value;\n}\n\n// T inferred as string (default)\nconst a = create(\"hello\"); // string\n\n// T inferred as number (from argument)\nconst b = create(42);     // number\n\n// Explicit override\nconst c = create<boolean>(true); // boolean\n",
     "quiz": {
-      "question": "Apa konsep utama dari Default Type Parameters?",
+      "question": "Apa yang terjadi pada deklarasi generik berikut?\n\nfunction f<T = string, U>(a: T, b: U): void {}",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Valid; `U` akan ikut memakai default `string`",
+        "Valid; urutan type parameter tidak berpengaruh sama sekali",
+        "`U` otomatis menjadi `any` tanpa error",
+        "Error: type parameter yang wajib (tanpa default) tidak boleh mengikuti type parameter yang memiliki default"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Dalam daftar type parameter, sekali sebuah parameter diberi nilai default, parameter sesudahnya yang wajib menjadi tidak masuk akal: pemanggil tidak punya cara melewati parameter ber-default untuk mengisi yang wajib. TypeScript karena itu melarang pola ini — type parameter wajib (tanpa default) tidak boleh mengikuti type parameter yang memiliki default. Urutan yang benar adalah parameter wajib dulu, baru yang ber-default."
     }
   },
   {
@@ -1256,17 +1256,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L07.md",
-    "code": "// TypeScript: Generic Utility Types\nconst lessonTopic: string = \"Generic Utility Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface User {\nid: number;\nname: string;\nemail: string;\nage: number;\n}\n\n// All properties become optional\ntype PartialUser = Partial<User>;\n// Equivalent to:\n// { id?: number; name?: string; email?: string; age?: number; }\n\nfunction updateUser(id: number, updates: PartialUser): User {\n// ... update logic\nreturn { id, ...updates } as User;\n}\n\nupdateUser(1, { name: \"Alice\" }); // OK - only name provided\nupdateUser(2, {});                // OK - empty update\n",
     "quiz": {
-      "question": "Apa konsep utama dari Generic Utility Types?",
+      "question": "Interface `User` tidak memiliki properti `alamat`. Manakah pernyataan yang benar tentang `Pick<User, \"alamat\">` dan `Omit<User, \"alamat\">`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Keduanya error karena kunci tersebut tidak ada pada `User`",
+        "`Pick` error karena kuncinya harus ada pada `User`, sedangkan `Omit` tidak error karena kuncinya tidak wajib ada",
+        "Keduanya valid dan menghasilkan tipe yang sama persis",
+        "`Omit` error, sedangkan `Pick` valid"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Kedua utility type ini memperlakukan kunci secara berbeda: parameter `K` pada `Pick<T, K>` dibatasi oleh `K extends keyof T`, sehingga kunci yang tidak ada pada `T` memicu error. Sebaliknya, parameter `K` pada `Omit<T, K>` dibatasi oleh `keyof any`, sehingga menyebutkan kunci yang tidak ada tidak error — kunci tersebut hanya tidak berpengaruh apa-apa pada hasil."
     }
   },
   {
@@ -1280,17 +1280,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L04.md",
-    "code": "// TypeScript: Conditional Types (T extends U ? X : Y)\nconst lessonTopic: string = \"Conditional Types (T extends U ? X : Y)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Conditional type sederhana\ntype IsString<T> = T extends string ? true : false;\n\ntype A = IsString<string>;   // true\ntype B = IsString<number>;   // false\ntype C = IsString<boolean>; // false\n",
     "quiz": {
-      "question": "Apa konsep utama dari Conditional Types (T extends U ? X : Y)?",
+      "question": "Diberikan `type IsString<T> = T extends string ? true : false;`. Apa hasil dari `IsString<string | number>`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "false",
+        "true",
+        "boolean",
+        "never"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Conditional type bersifat distributif terhadap union: T dicek satu per satu, string menghasilkan true dan number menghasilkan false, sehingga hasilnya union true | false yang disederhanakan menjadi boolean."
     }
   },
   {
@@ -1304,17 +1304,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L01.md",
-    "code": "// TypeScript: Mapped Types ([K in keyof T])\nconst lessonTopic: string = \"Mapped Types ([K in keyof T])\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface Person {\nname: string;\nage: number;\n}\n\n// Mapped type: semua properti menjadi optional\ntype PartialPerson = {\n[P in keyof Person]?: Person[P];\n};\n// Result: { name?: string; age?: number; }\n",
     "quiz": {
-      "question": "Apa konsep utama dari Mapped Types ([K in keyof T])?",
+      "question": "Pada mapped type `{ -readonly [K in keyof T]-?: T[K] }`, apa fungsi tanda `-` sebelum `?` (ditulis `-?`)?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menghapus modifier optional sehingga properti menjadi wajib",
+        "Menonaktifkan pengecekan tipe pada properti tersebut",
+        "Membuat properti hanya bisa ditulis satu kali",
+        "Menandai properti sebagai tidak boleh diisi undefined"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Dalam mapped types, awalan `-` berarti menghapus modifier. `-readonly` menghapus sifat readonly, dan `-?` menghapus sifat optional sehingga semua properti menjadi required — inilah cara kerja utility type Required<T> secara internal."
     }
   },
   {
@@ -1328,17 +1328,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M09-L02.md",
-    "code": "// TypeScript: Template Literal Types\nconst lessonTopic: string = \"Template Literal Types\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Gabungkan dua string literal types\ntype Greeting = \"Hello\";\ntype Welcome = Greeting | \"Welcome\";\n\ntype HelloWorld = \"Hello\" \" \" \"World\";\n// Result: \"Hello World\"\n\ntype UpperHello = typeof \"Hello\".toUpperCase();\n// Result: \"HELLO\"\n",
     "quiz": {
-      "question": "Apa konsep utama dari Template Literal Types?",
+      "question": "Diberikan `type Warna = 'red' | 'blue'; type Kelas = \\`color-${Warna}\\`;`. Apa isi tipe `Kelas`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "string",
+        "`color-${string}`",
+        "\"color-redblue\"",
+        "\"color-red\" | \"color-blue\""
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Template literal types mendistribusikan union pada setiap posisi interpolasi, sehingga 'red' dan 'blue' masing-masing menghasilkan satu literal: \"color-red\" | \"color-blue\"."
     }
   },
   {
@@ -1352,17 +1352,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L02.md",
-    "code": "// TypeScript: Utility Types: Partial & Required\nconst lessonTopic: string = \"Utility Types: Partial & Required\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface Produk {\n  id: number;\n  nama: string;\n  harga: number;\n  stok: number;\n}\n\n// Semua properti menjadi opsional — cocok untuk payload update sebagian:\ntype ProdukPatch = Partial<Produk>;\n\nfunction perbaruiProduk(id: number, patch: ProdukPatch): void {\n  console.log(`Produk ${id} diperbarui:`, patch);\n}\n\nperbaruiProduk(1, { harga: 99000 }); // OK: field lain boleh dikosongkan\n",
     "quiz": {
-      "question": "Apa konsep utama dari Utility Types: Partial & Required?",
+      "question": "`Partial<User>` membuat semua properti User menjadi optional. Jika User punya properti bersarang `address: Address`, apakah `address.city` otomatis boleh dikosongkan juga?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Ya, selama address diisi sebagian",
+        "Tidak, Partial hanya bekerja di level pertama (shallow)",
+        "Tidak, karena properti bersarang selalu menjadi readonly",
+        "Ya, Partial berlaku rekursif ke semua level"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Partial<T> hanya memetakan properti di level teratas. Properti bersarang seperti address tetap bertipe Address utuh, jadi bila address diisi, semua properti wajib Address tetap harus ada. Untuk optional mendalam perlu mapped type rekursif buatan sendiri (DeepPartial)."
     }
   },
   {
@@ -1376,17 +1376,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L04.md",
-    "code": "// TypeScript: Utility Types: Pick & Omit\nconst lessonTopic: string = \"Utility Types: Pick & Omit\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface Pengguna {\n  id: number;\n  nama: string;\n  email: string;\n  kataSandiHash: string;\n  dibuatPada: Date;\n}\n\n// DTO untuk respons API: hanya field yang aman & perlu ditampilkan\ntype PenggunaPublik = Pick<Pengguna, \"id\" | \"nama\" | \"email\">;\n\nconst publik: PenggunaPublik = {\n  id: 1,\n  nama: \"Budi\",\n  email: \"budi@example.com\",\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari Utility Types: Pick & Omit?",
+      "question": "Apa perbedaan perilaku `Pick<T, K>` dan `Omit<T, K>` bila key yang disebut tidak ada pada T?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Omit error, Pick tidak",
+        "Pick error karena key harus bagian dari keyof T, sedangkan Omit tidak error",
+        "Keduanya error saat kompilasi",
+        "Keduanya diam-diam mengabaikan key tersebut"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Pick dibatasi constraint K extends keyof T, jadi key yang tidak ada memicu error. Omit didefinisikan sebagai Pick<T, Exclude<keyof T, K>> dengan K extends keyof any, sehingga key yang tidak ada tidak menimbulkan error."
     }
   },
   {
@@ -1400,17 +1400,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L07.md",
-    "code": "// TypeScript: Utility Types: Exclude, Extract, NonNullable\nconst lessonTopic: string = \"Utility Types: Exclude, Extract, NonNullable\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "type Peran = \"admin\" | \"editor\" | \"penulis\" | \"tamu\";\n\n// Peran selain admin (misalnya untuk fitur yang dikecualikan dari admin):\ntype PeranNonAdmin = Exclude<Peran, \"admin\">; // \"editor\" | \"penulis\" | \"tamu\"\n\nconst peranAktif: PeranNonAdmin = \"editor\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Utility Types: Exclude, Extract, NonNullable?",
+      "question": "Apa hasil dari `Exclude<'a' | 'b' | 'c', 'a'>`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "'a'",
+        "never",
+        "'a' | 'b' | 'c'",
+        "'b' | 'c'"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Exclude<T, U> membuang anggota union T yang dapat diberikan (assignable) ke U. 'a' dibuang, sehingga tersisa 'b' | 'c'. Kebalikannya, Extract, justru mempertahankan anggota yang cocok."
     }
   },
   {
@@ -1424,17 +1424,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L04.md",
-    "code": "// TypeScript: ReadonlyRecord & Utility Khusus\nconst lessonTopic: string = \"ReadonlyRecord & Utility Khusus\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Contoh pemakaian: kamus label status yang bersifat read-only\nconst LABEL_STATUS: ReadonlyRecord<string> = {\n  aktif: \"Sedang berjalan\",\n  selesai: \"Sudah tuntas\",\n};\n\n// LABEL_STATUS.aktif = \"Berubah\"; // Error: properti bersifat read-only\n",
     "quiz": {
-      "question": "Apa konsep utama dari ReadonlyRecord & Utility Khusus?",
+      "question": "Diberikan `const kode: ReadonlyRecord<string, number> = { OK: 200 };`. Apa yang terjadi pada baris `kode.OK = 201;`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Error kompilasi karena properti bersifat read-only",
+        "Berhasil, tetapi hanya saat runtime",
+        "Error hanya jika strict mode dimatikan",
+        "Berhasil, karena Record mengizinkan penulisan ulang"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "ReadonlyRecord adalah Readonly<Record<K, V>>: semua propertinya readonly, sehingga penugasan ulang ditolak compiler dengan error TS2540 \"Cannot assign to 'OK' because it is a read-only property\"."
     }
   },
   {
@@ -1448,17 +1448,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L07.md",
-    "code": "// TypeScript: ReturnType, Parameters, ConstructorParameters, ThisType\nconst lessonTopic: string = \"ReturnType, Parameters, ConstructorParameters, ThisType\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Contoh: Mengambil tipe return dari fungsi\nfunction calculateTotal(price: number, quantity: number): number {\nreturn price * quantity;\n}\n\n// ReturnType menghasilkan tipe 'number'\ntype TotalType = ReturnType<typeof calculateTotal>; // number\n\nconst result: TotalType = calculateTotal(100, 3); // OK\n\n// Error: ReturnType hanya bisa digunakan pada function type\ninterface User { name: string; }\ntype UserReturnType = ReturnType<User>; // Error: Type 'User' does not satisfy the constraint '(...args: any) => any'\n",
     "quiz": {
-      "question": "Apa konsep utama dari ReturnType, Parameters, ConstructorParameters, ThisType?",
+      "question": "Untuk apa utility type `Parameters<T>` digunakan?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Mengambil tipe parameter konstruktor sebuah class",
+        "Mengatur tipe `this` di dalam object literal",
+        "Mengambil tipe argumen sebuah fungsi sebagai tuple",
+        "Mengambil tipe nilai balik sebuah fungsi"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Parameters<T> mengekstrak tipe parameter fungsi T sebagai tuple, misalnya Parameters<(a: string, b: number) => void> adalah [string, number]. Pasangannya: ReturnType untuk nilai balik, ConstructorParameters untuk parameter konstruktor, dan ThisType untuk menandai tipe `this` pada object literal."
     }
   },
   {
@@ -1472,17 +1472,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L08.md",
-    "code": "// TypeScript: Parameter Utilities Lanjutan\nconst lessonTopic: string = \"Parameter Utilities Lanjutan\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "interface User {\nid: number;\nname: string;\nemail: string;\nage: number;\n}\n\n// Partial makes all properties optional\ntype UserUpdate = Partial<User>;\n// { id?: number; name?: string; email?: string; age?: number; }\n\nfunction updateUser(id: number, updates: UserUpdate): User {\nconst existing = getUser(id); // assume exists\nreturn { ...existing, ...updates };\n}\n\n// Can update just one field\nupdateUser(1, { name: \"New Name\" });\n\n// Or multiple fields\nupdateUser(2, { email: \"new@email.com\", age: 25 });\n",
     "quiz": {
-      "question": "Apa konsep utama dari Parameter Utilities Lanjutan?",
+      "question": "Diberikan interface User { id: number; name: string; email: string; password: string }. Apa bentuk tipe `Partial<Pick<User, 'name' | 'email'>>`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Objek yang hanya berisi name dan email, keduanya optional",
+        "Objek dengan name dan email yang wajib diisi",
+        "Objek tanpa name dan email",
+        "Objek dengan keempat properti User, semuanya optional"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Komposisi utility types bekerja dari dalam ke luar: Pick memilih hanya name dan email, lalu Partial membuat keduanya optional. Pola ini umum dipakai untuk DTO update, di mana klien boleh mengirim sebagian field saja."
     }
   },
   {
@@ -1496,17 +1496,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L05.md",
-    "code": "// TypeScript: ES6 Modules: import dan export\nconst lessonTopic: string = \"ES6 Modules: import dan export\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: math-utils.ts\nexport const PI = 3.14159;\n\nexport function tambah(a: number, b: number): number {\n  return a + b;\n}\n\nexport function kali(a: number, b: number): number {\n  return a * b;\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari ES6 Modules: import dan export?",
+      "question": "Manakah sintaks yang benar untuk mengimpor named export `hitungTotal` dari modul './kalkulator'?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "const { hitungTotal } = import('./kalkulator');",
+        "import hitungTotal from './kalkulator';",
+        "import { hitungTotal } from './kalkulator';",
+        "require { hitungTotal } from './kalkulator';"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Named export harus diimpor dengan kurung kurawal dan nama yang persis sama dengan nama export-nya. Tanpa kurung kurawal berarti mengimpor default export, sedangkan require adalah sintaks CommonJS, bukan ES Modules."
     }
   },
   {
@@ -1520,17 +1520,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L01.md",
-    "code": "// TypeScript: Default vs Named Exports\nconst lessonTopic: string = \"Default vs Named Exports\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: konstanta.ts\nexport const PI = 3.14159;\nexport const E = 2.71828;\n\nexport function luasLingkaran(jariJari: number): number {\n  return PI * jariJari * jariJari;\n}\n\n// File: app.ts — nama saat impor harus sama persis (atau pakai alias)\nimport { PI, luasLingkaran, E as euler } from \"./konstanta\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Default vs Named Exports?",
+      "question": "Berapa jumlah maksimal default export yang boleh dimiliki satu modul ES6?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Tidak terbatas",
+        "Satu",
+        "Sebanyak jumlah named export",
+        "Dua, jika salah satunya berupa class"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Setiap modul hanya boleh memiliki tepat satu default export, sementara named export boleh banyak. Karena hanya satu, default export boleh diimpor dengan nama bebas di sisi pengimpor."
     }
   },
   {
@@ -1544,17 +1544,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L08.md",
-    "code": "// TypeScript: Barrel Files dan Re-export\nconst lessonTopic: string = \"Barrel Files dan Re-export\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: src/components/index.ts (barrel)\nexport { Button } from \"./Button\";\nexport { Card } from \"./Card\";\nexport type { ButtonProps } from \"./Button\";\n\n// File: src/App.ts — cukup impor dari barrel, bukan dari file spesifik\nimport { Button, Card } from \"./components\";\nimport type { ButtonProps } from \"./components\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Barrel Files dan Re-export?",
+      "question": "Apa fungsi utama barrel file (biasanya index.ts dalam sebuah folder fitur)?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menyembunyikan kode dari TypeScript compiler",
+        "Menggantikan tsconfig untuk mengatur path mapping",
+        "Mengompilasi semua file TypeScript menjadi satu file JavaScript",
+        "Mengumpulkan dan me-re-export modul-modul dari satu titik masuk sehingga import dari luar cukup lewat folder tersebut"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Barrel file me-re-export (export * from './...') isi sebuah folder agar konsumen cukup menulis import dari nama folder. Perlu diingat risikonya: barrel yang besar dapat memicu circular dependency dan memperlambat kompilasi/bundling bila tidak hati-hati."
     }
   },
   {
@@ -1568,17 +1568,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L03.md",
-    "code": "// TypeScript: Dynamic Import dan Code Splitting\nconst lessonTopic: string = \"Dynamic Import dan Code Splitting\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Modul \"./laporan\" hanya dimuat saat tombol ditekan — bukan saat halaman dibuka\nasync function tampilkanLaporan(): Promise<void> {\n  const laporan = await import(\"./laporan\");\n  laporan.render(\"#kontainer-laporan\");\n}\n\ndocument.querySelector(\"#btn-laporan\")?.addEventListener(\"click\", () => {\n  void tampilkanLaporan();\n});\n",
     "quiz": {
-      "question": "Apa konsep utama dari Dynamic Import dan Code Splitting?",
+      "question": "Apa yang dikembalikan oleh ekspresi `import('./modulBerat')` dan apa manfaat utamanya?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Objek modul secara sinkron; manfaatnya mempercepat kompilasi",
+        "String berisi path file; manfaatnya untuk logging",
+        "Array berisi nama export; manfaatnya untuk refleksi",
+        "Promise yang resolve ke namespace modul; manfaatnya lazy loading dan code splitting"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Dynamic import bersifat asinkron dan mengembalikan Promise<ModuleNamespace>. Bundler seperti Webpack/Vite memanfaatkannya untuk code splitting: modul berat baru dimuat saat benar-benar dibutuhkan, bukan di bundle awal."
     }
   },
   {
@@ -1592,17 +1592,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L03.md",
-    "code": "// TypeScript: Namespaces untuk Organisasi Kode\nconst lessonTopic: string = \"Namespaces untuk Organisasi Kode\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: validasi.ts\nnamespace Validasi {\n  export function wajibDiisi(nilai: string): boolean {\n    return nilai.trim().length > 0;\n  }\n\n  export const PESAN_KOSONG = \"Field ini wajib diisi\";\n}\n\n// Memakai namespace: nama namespace menjadi awalan (prefix)\nconst valid: boolean = Validasi.wajibDiisi(\"halo\");\n",
     "quiz": {
-      "question": "Apa konsep utama dari Namespaces untuk Organisasi Kode?",
+      "question": "Di dalam sebuah `namespace`, kapan sebuah fungsi bisa diakses dari luar namespace?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Hanya jika namespace-nya digabung (merged) dengan modul lain",
+        "Hanya jika dideklarasikan dengan kata kunci export di dalam namespace",
+        "Hanya saat file-nya diimpor dengan import = require()",
+        "Selalu bisa, semua anggota namespace bersifat publik"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Anggota namespace yang tidak diberi export bersifat internal dan tidak terlihat dari luar, mirip variabel privat modul. Penulisan Validation.Validators pada contoh klasik TypeScript hanya mungkin karena Validators diberi export."
     }
   },
   {
@@ -1616,17 +1616,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L03.md",
-    "code": "// TypeScript: Compiler Options: target, module, lib\nconst lessonTopic: string = \"Compiler Options: target, module, lib\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Kode sumber yang sama, hasil emit-nya berbeda tergantung \"target\":\n// dengan target ES2017+, async/await dipertahankan apa adanya;\n// dengan target lebih lama, sintaks ini ditransform memakai helper.\nasync function ambilData(): Promise<string> {\n  const respon = await fetch(\"https://api.example.com/data\");\n  return respon.text();\n}\n\nconst nama = pengguna?.profil?.nama ?? \"Anonim\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Compiler Options: target, module, lib?",
+      "question": "Apa yang dikontrol oleh opsi `lib` pada tsconfig.json?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Versi JavaScript hasil kompilasi",
+        "Sistem modul yang dipakai pada output (CommonJS/ESNext)",
+        "File deklarasi tipe bawaan yang dimuat, misalnya DOM, ES2020, atau DOM.Iterable",
+        "Daftar folder yang dikecualikan dari kompilasi"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "`lib` menentukan deklarasi tipe bawaan yang tersedia, misalnya \"DOM\" memberi tipe document/window dan \"ES2020\" memberi tipe Promise.finally. Versi output diatur `target`, sistem modul diatur `module`, dan pengecualian folder diatur `exclude`."
     }
   },
   {
@@ -1640,17 +1640,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M05-L01.md",
-    "code": "// TypeScript: tsconfig include, exclude, files\nconst lessonTopic: string = \"tsconfig include, exclude, files\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: src/index.ts — ikut terkompilasi karena cocok dengan pola \"src/**/*\"\nexport function sapa(nama: string): string {\n  return `Halo, ${nama}!`;\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari tsconfig include, exclude, files?",
+      "question": "File yang tercantum eksplisit pada opsi `files` di tsconfig.json tetap dikompilasi meskipun namanya cocok dengan pola pada `exclude`. Mengapa?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena `files` dan file yang dirujuk/diimpor dari entry point tidak dapat disaring oleh exclude",
+        "Karena exclude hanya berlaku untuk file .js",
+        "Karena urutan penulisan opsi menentukan prioritasnya",
+        "Karena exclude selalu diabaikan bila include tidak didefinisikan"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Menurut dokumentasi resmi, exclude hanya menyaring hasil glob dari include. File yang disebut di `files`, atau yang ditarik lewat import/reference dari file lain, tetap masuk program dan tidak bisa dikeluarkan oleh exclude. Default exclude mencakup node_modules, bower_components, dan folder outDir."
     }
   },
   {
@@ -1664,17 +1664,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L03.md",
-    "code": "// TypeScript: Path Mapping & Module Resolution\nconst lessonTopic: string = \"Path Mapping & Module Resolution\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Dengan \"baseUrl\": \"./src\", impor bisa ditulis relatif dari root src:\nimport { Button } from \"components/Button\";\nimport { formatTanggal } from \"utils/tanggal\";\n",
     "quiz": {
-      "question": "Apa konsep utama dari Path Mapping & Module Resolution?",
+      "question": "Anda mengatur alias `\"@/*\": [\"src/*\"]` pada `paths` di tsconfig.json dan kompilasi lolos. Mengapa alias itu bisa tetap gagal saat aplikasi dijalankan?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena paths memerlukan moduleResolution: classic",
+        "Karena alias dengan karakter @ tidak didukung TypeScript",
+        "Karena paths hanya membantu resolusi modul saat kompilasi; runtime/bundler (Node, Webpack, Vite) harus dikonfigurasi terpisah agar mengenal alias yang sama",
+        "Karena paths hanya berlaku untuk file .d.ts"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "tsconfig `paths` murni urusan type-checking dan resolusi saat kompilasi — output JavaScript tidak menulis ulang path import. Agar runtime menemukannya, alias yang sama harus didaftarkan juga di bundler (mis. resolve.alias Webpack/Vite) atau loader Node."
     }
   },
   {
@@ -1688,17 +1688,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M01-L03.md",
-    "code": "// TypeScript: Ambient Modules dan declare\nconst lessonTopic: string = \"Ambient Modules dan declare\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: types/format-uang.d.ts\ndeclare module \"format-uang\" {\n  export function formatRupiah(nilai: number): string;\n  export function parseRupiah(teks: string): number;\n}\n\n// File: src/app.ts\nimport { formatRupiah } from \"format-uang\";\n\nconst label: string = formatRupiah(150000); // \"Rp150.000\"\n",
     "quiz": {
-      "question": "Apa konsep utama dari Ambient Modules dan declare?",
+      "question": "Apa peran kata kunci `declare` pada ambient declaration seperti `declare const versi: string;`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menandai variabel agar tidak diperiksa strict mode",
+        "Membuat variabel global baru di output JavaScript",
+        "Mengubah variabel menjadi konstanta readonly",
+        "Menyatakan bahwa entitas tersebut sudah ada di tempat lain (runtime/JS lain) sehingga tidak dihasilkan kode JavaScript apa pun untuknya"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Ambient declaration hanya memberi informasi tipe kepada compiler; implementasinya disediakan lingkungan lain (script global, library JS, dsb.) dan tidak ada emit JavaScript untuk deklarasi itu. Karena itu declare tidak boleh disertai inisialisasi nilai."
     }
   },
   {
@@ -1712,17 +1712,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L06.md",
-    "code": "// TypeScript: Declaration Files (.d.ts)\nconst lessonTopic: string = \"Declaration Files (.d.ts)\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: statistik.d.ts — hanya deklarasi: tanpa implementasi, tanpa emit JS\ndeclare function rataRata(angka: number[]): number;\ndeclare const VERSI: string;\n\n// File: app.ts — deklarasi di atas membuat pemanggilan ini ter-type-check\nconst hasil: number = rataRata([80, 90, 100]);\nconsole.log(VERSI);\n",
     "quiz": {
-      "question": "Apa konsep utama dari Declaration Files (.d.ts)?",
+      "question": "Apa isi yang sah dari file deklarasi `.d.ts`?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Hasil kompilasi TypeScript yang sudah diminifikasi",
+        "Hanya deklarasi tipe — signature fungsi, interface, dan type — tanpa implementasi runtime",
+        "Kode JavaScript biasa yang diberi anotasi JSDoc",
+        "Implementasi fungsi lengkap beserta badannya"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "File .d.ts murni berisi deklarasi tipe untuk memberi bentuk (shape) pada kode JavaScript yang sudah ada. Ia tidak menghasilkan output JavaScript dan tidak boleh memuat badan fungsi atau nilai runtime."
     }
   },
   {
@@ -1736,17 +1736,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L02.md",
-    "code": "// TypeScript: DefinitelyTyped: Type Definitions Repository\nconst lessonTopic: string = \"DefinitelyTyped: Type Definitions Repository\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "import type { FC, MouseEvent } from \"react\";\n\ninterface TombolProps {\n  label: string;\n  onKlik: (event: MouseEvent<HTMLButtonElement>) => void;\n}\n\n// Berkat @types/react, props & event ter-type-check penuh:\nconst Tombol: FC<TombolProps> = ({ label, onKlik }) => {\n  return <button onClick={onKlik}>{label}</button>;\n};\n",
     "quiz": {
-      "question": "Apa konsep utama dari DefinitelyTyped: Type Definitions Repository?",
+      "question": "Sebuah library populer tidak menyertakan definisi tipenya sendiri. Dari mana biasanya Anda memperoleh tipenya?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Dari paket @types/<nama-library> yang dipelihara komunitas di repositori DefinitelyTyped",
+        "Dari registry Babel",
+        "Dari paket typescript itu sendiri",
+        "Dari file lib.dom.d.ts bawaan TypeScript"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "DefinitelyTyped adalah repositori komunitas yang menampung definisi tipe untuk ribuan library JavaScript, diterbitkan ke npm dengan scope @types (mis. npm i -D @types/lodash). Sebagian library modern seperti axios sudah membundel tipenya sendiri sehingga @types tidak diperlukan."
     }
   },
   {
@@ -1760,17 +1760,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M10-L06.md",
-    "code": "// TypeScript: Menggunakan JavaScript Libraries di TypeScript\nconst lessonTopic: string = \"Menggunakan JavaScript Libraries di TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Lodash tidak membundel tipe sendiri — tipenya datang dari @types/lodash\nimport { groupBy } from \"lodash\";\n\ninterface Produk {\n  nama: string;\n  kategori: string;\n}\n\nconst produk: Produk[] = [\n  { nama: \"Kopi\", kategori: \"minuman\" },\n  { nama: \"Roti\", kategori: \"makanan\" },\n  { nama: \"Teh\", kategori: \"minuman\" },\n];\n\n// Hasil groupBy ter-infer sebagai Record<string, Produk[]>\nconst perKategori = groupBy(produk, \"kategori\");\n",
     "quiz": {
-      "question": "Apa konsep utama dari Menggunakan JavaScript Libraries di TypeScript?",
+      "question": "Saat mengimpor library JavaScript tanpa deklarasi tipe pada proyek dengan noImplicitAny aktif, muncul error TS7016 \"Could not find a declaration file\". Urutan solusi yang paling tepat adalah…",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Memasang paket @types yang sesuai bila ada; bila tidak ada, menulis file .d.ts sendiri dengan declare module",
+        "Langsung mematikan strict mode di seluruh proyek",
+        "Mengubah tipe variabel hasil import menjadi any satu per satu di setiap file",
+        "Mengganti semua import menjadi require"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "TS7016 berarti library tidak punya tipe dan compiler menolak menebaknya sebagai any secara diam-diam. Solusi standarnya: cari paket @types terlebih dahulu; jika belum tersedia, buat deklarasi lokal (declare module 'nama-lib') yang bisa diperketat bertahap. Mematikan strict untuk seluruh proyek mengorbankan keamanan tipe di semua kode."
     }
   },
   {
@@ -1784,17 +1784,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M02-L01.md",
-    "code": "// TypeScript: Build Tools: Webpack, Babel, esbuild\nconst lessonTopic: string = \"Build Tools: Webpack, Babel, esbuild\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File: webpack.config.ts\nimport path from \"path\";\nimport type { Configuration } from \"webpack\";\n\nconst config: Configuration = {\n  entry: \"./src/index.ts\",\n  module: {\n    rules: [\n      {\n        test: /\\.tsx?$/,\n        use: \"ts-loader\", // type-check + transpile\n        exclude: /node_modules/,\n      },\n    ],\n  },\n  resolve: { extensions: [\".ts\", \".js\"] },\n  output: { filename: \"bundle.js\", path: path.resolve(__dirname, \"dist\") },\n};\n\nexport default config;\n",
     "quiz": {
-      "question": "Apa konsep utama dari Build Tools: Webpack, Babel, esbuild?",
+      "question": "Mengapa menjalankan Babel atau esbuild saja tidak cukup untuk menjamin keamanan tipe pada proyek TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena keduanya tidak mendukung JSX",
+        "Karena keduanya hanya mentranspile dan membuang anotasi tipe tanpa memeriksanya, sehingga type checking tetap harus dilakukan tsc (mis. tsc --noEmit)",
+        "Karena keduanya selalu menghasilkan CommonJS",
+        "Karena keduanya tidak bisa membaca file .ts sama sekali"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Babel (dengan preset-typescript) dan esbuild bekerja per file dan sekadar menghapus sintaks tipe — cepat, tetapi kesalahan tipe tidak akan pernah dilaporkan. Praktik standarnya: bundler untuk build, plus tsc --noEmit (atau pemeriksaan editor/CI) khusus untuk type checking."
     }
   },
   {
@@ -1808,17 +1808,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M03-L06.md",
-    "code": "// TypeScript: ESLint untuk TypeScript\nconst lessonTopic: string = \"ESLint untuk TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// ❌ Melanggar @typescript-eslint/no-floating-promises:\n// Promise dibiarkan \"menggantung\" tanpa ditangani\nasync function simpan(): Promise<void> {\n  // ...logika penyimpanan\n}\n\nsimpan();\n\n// ✅ Benar: Promise di-await agar error-nya bisa ditangani\nasync function main(): Promise<void> {\n  await simpan();\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari ESLint untuk TypeScript?",
+      "question": "Agar rule ESLint berbasis tipe dari @typescript-eslint (type-aware linting, misalnya no-floating-promises) dapat bekerja, apa yang wajib dikonfigurasi?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menjalankan ESLint dengan flag --fix",
+        "Mengaktifkan Prettier sebagai parser",
+        "Memasang plugin react-hooks",
+        "Menunjuk tsconfig lewat parserOptions.project agar ESLint memperoleh informasi tipe dari TypeScript compiler"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Rule type-aware membutuhkan program TypeScript yang utuh, bukan sekadar AST. Karena itu @typescript-eslint/parser harus diberi parserOptions.project yang menunjuk tsconfig.json; tanpa itu rule seperti no-floating-promises tidak bisa mengetahui bahwa sebuah nilai adalah Promise."
     }
   },
   {
@@ -1832,17 +1832,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L05.md",
-    "code": "// TypeScript: Prettier Integration dengan TypeScript\nconst lessonTopic: string = \"Prettier Integration dengan TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "const pengguna = { nama: 'Budi', umur: 25, aktif: true }\nfunction sapa(nama: string) { return 'Halo, ' + nama }\n",
     "quiz": {
-      "question": "Apa konsep utama dari Prettier Integration dengan TypeScript?",
+      "question": "Apa pembagian peran yang benar antara Prettier dan ESLint dalam proyek TypeScript?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Prettier menggantikan peran tsc sepenuhnya",
+        "Prettier memeriksa kesalahan tipe, ESLint memformat indentasi",
+        "Prettier hanya memformat gaya kode (indentasi, kutip, titik koma), sedangkan ESLint menganalisis kualitas dan potensi kesalahan kode",
+        "Keduanya memeriksa tipe, Prettier hanya lebih cepat"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Prettier adalah opinionated code formatter — ia tidak peduli benar/salahnya logika atau tipe. ESLint (dengan @typescript-eslint) bertugas menemukan pola bermasalah. Agar tidak bertabrakan soal aturan gaya, biasanya dipakai eslint-config-prettier yang mematikan rule formatting di ESLint."
     }
   },
   {
@@ -1856,17 +1856,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M06-L02.md",
-    "code": "// TypeScript: Strategi Migrasi JavaScript ke TypeScript\nconst lessonTopic: string = \"Strategi Migrasi JavaScript ke TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// File .ts baru boleh mengimpor file .js lama (dengan \"allowJs\": true)\nimport { hitungTotal } from \"./utils-lama\"; // file JavaScript yang belum dimigrasi\n\ninterface Item {\n  harga: number;\n  jumlah: number;\n}\n\nconst keranjang: Item[] = [{ harga: 10000, jumlah: 2 }];\nconst total: number = hitungTotal(keranjang);\n",
     "quiz": {
-      "question": "Apa konsep utama dari Strategi Migrasi JavaScript ke TypeScript?",
+      "question": "Strategi apa yang direkomendasikan untuk memigrasikan codebase JavaScript besar ke TypeScript secara bertahap dan aman?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Mengubah semua file menjadi .ts dalam satu rilis besar lalu memperbaiki error sekaligus",
+        "Mengaktifkan allowJs agar file .js dan .ts berdampingan, mengganti ekstensi per modul, dan menaikkan level strict secara bertahap",
+        "Memulai dengan strict: true penuh sejak hari pertama",
+        "Menulis ulang seluruh aplikasi dari nol dengan TypeScript"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 1,
+      "explanation": "Migrasi bertahap meminimalkan risiko: allowJs/checkJs membuat file JS tetap ikut program, file diganti ekstensinya satu per satu dari yang paling sedikit dependensinya, dan opsi strict (noImplicitAny, strictNullChecks, dst.) dinyalakan bertahap agar jumlah error tetap terkendali."
     }
   },
   {
@@ -1880,17 +1880,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M08-L02.md",
-    "code": "// TypeScript: Project Type Definitions & Declaration Files\nconst lessonTopic: string = \"Project Type Definitions & Declaration Files\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// index.d.ts — deklarasi untuk library \"simple-color\"\ndeclare module \"simple-color\" {\n  export function hexToRgb(hex: string): { r: number; g: number; b: number };\n  export function rgbToHex(r: number, g: number, b: number): string;\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Project Type Definitions & Declaration Files?",
+      "question": "Anda memakai Express dan ingin menambahkan properti `currentUser` ke objek Request tanpa mengubah kode sumber Express. Teknik TypeScript apa yang dipakai?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Module augmentation: mendeklarasikan ulang `declare module 'express'` (atau namespace Express) dan menambah properti pada interface Request",
+        "Mengedit file .d.ts di dalam node_modules/express",
+        "Membuat class baru yang meniru Request",
+        "Memakai type assertion `as any` di setiap handler"
       ],
       "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "explanation": "Module augmentation memanfaatkan declaration merging: file .d.ts lokal mendeklarasikan interface Request tambahan pada modul/namespace Express, dan compiler menggabungkannya dengan definisi asli. Mengedit node_modules tidak bertahan setelah reinstall, dan `as any` menghilangkan keamanan tipe."
     }
   },
   {
@@ -1904,17 +1904,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L06.md",
-    "code": "// TypeScript: Project 1: CLI Tool Interaktif\nconst lessonTopic: string = \"Project 1: CLI Tool Interaktif\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// Masih di src/types.ts\nexport interface FileJob {\n  inputPath: string;\n  outputPath?: string;\n  transform: TransformType;\n  verbose?: boolean;\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Project 1: CLI Tool Interaktif?",
+      "question": "Agar tool CLI TypeScript Anda dapat dipanggil sebagai perintah (mis. `mycli`) setelah terpasang, apa yang harus disiapkan pada hasil build dan package.json?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Menyalakan opsi declaration di tsconfig",
+        "Mengubah ekstensi file hasil build menjadi .ts",
+        "Menambahkan shebang `#!/usr/bin/env node` di baris pertama file hasil build dan mendaftarkannya pada field \"bin\" di package.json",
+        "Menjalankan tsc dengan target ES5"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Sistem operasi membutuhkan shebang untuk tahu interpreter apa yang menjalankan file, dan npm/yarn membaca field \"bin\" untuk membuat symlink perintah. Tanpa keduanya, file hasil build hanya bisa dijalankan manual dengan node <file>."
     }
   },
   {
@@ -1928,17 +1928,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L08.md",
-    "code": "// TypeScript: Project 2: REST API dengan Express.js\nconst lessonTopic: string = \"Project 2: REST API dengan Express.js\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// src/validation/taskSchema.ts — skema Zod sekaligus sumber tipe\nimport { z } from \"zod\";\n\nexport const taskInputSchema = z.object({\n  title: z.string().min(1, \"Judul wajib diisi\"),\n  description: z.string().optional(),\n  completed: z.boolean().default(false),\n  priority: z.enum([\"low\", \"medium\", \"high\"]).default(\"medium\"),\n});\n\n// Tipe diturunkan dari skema — tidak perlu menulis interface terpisah:\nexport type TaskInputFromSchema = z.infer<typeof taskInputSchema>;\n",
     "quiz": {
-      "question": "Apa konsep utama dari Project 2: REST API dengan Express.js?",
+      "question": "Pada REST API Express + TypeScript, Anda sudah memberi interface pada `req.body`. Mengapa body tetap wajib divalidasi saat runtime (mis. dengan skema Zod)?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Karena interface tidak bisa dipakai untuk objek JSON",
+        "Karena Express tidak mendukung TypeScript",
+        "Karena validasi runtime menggantikan kebutuhan akan tipe",
+        "Karena tipe TypeScript terhapus saat runtime, sehingga data yang dikirim klien tidak dijamin sesuai interface"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "Type checking hanya terjadi saat kompilasi; JavaScript hasil build tidak membawa informasi interface apa pun. Klien bisa mengirim bentuk data apa saja, jadi tanpa validasi runtime (Zod/Joi/pemeriksaan manual) asumsi tipe Anda bisa runtuh dan menimbulkan bug atau celah keamanan."
     }
   },
   {
@@ -1952,17 +1952,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M07-L07.md",
-    "code": "// TypeScript: Project 3: React Application dengan TypeScript\nconst lessonTopic: string = \"Project 3: React Application dengan TypeScript\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// src/components/TodoItem.tsx\nimport type { Todo } from \"../types\";\n\ninterface TodoItemProps {\n  todo: Todo;\n  onToggle: (id: string) => void;\n  onDelete: (id: string) => void;\n}\n\nexport function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {\n  return (\n    <li>\n      <label>\n        <input\n          type=\"checkbox\"\n          checked={todo.completed}\n          onChange={() => onToggle(todo.id)}\n        />\n        {todo.title}\n      </label>\n      <button onClick={() => onDelete(todo.id)}>Hapus</button>\n    </li>\n  );\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Project 3: React Application dengan TypeScript?",
+      "question": "Dalam komponen React + TypeScript, bagaimana cara yang benar mengetik state yang awalnya kosong lalu diisi data pengguna hasil fetch?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Memberi tipe any pada useState agar fleksibel",
+        "Menyimpan user sebagai variabel biasa di luar komponen",
+        "const [user, setUser] = useState(null); lalu langsung memakai user.nama",
+        "const [user, setUser] = useState<User | null>(null); sehingga akses ke user wajib melewati pemeriksaan null"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 3,
+      "explanation": "useState<User | null>(null) membuat compiler tahu state bisa null sebelum data tiba, sehingga Anda dipaksa melakukan null check sebelum mengakses propertinya — persis pola aman untuk data asinkron. useState(null) tanpa generik akan menyimpulkan tipe null dan menolak nilai User."
     }
   },
   {
@@ -1976,17 +1976,17 @@ const lessons = [
     "duration": "20 min",
     "level": "Standar Industri",
     "mdFile": "lessons/M04-L01.md",
-    "code": "// TypeScript: Capstone Project: Full-Stack TypeScript Application\nconst lessonTopic: string = \"Capstone Project: Full-Stack TypeScript Application\";\nconsole.log(\"Topik: \" + lessonTopic);",
+    "code": "// packages/server/src/middleware/errorHandler.ts\nimport type { NextFunction, Request, Response } from \"express\";\nimport type { ApiResponse } from \"@taskflow/shared\";\n\n// Error handler terpusat: semua error dibalas dalam bentuk ApiResponse\nexport function errorHandler(\n  err: Error,\n  _req: Request,\n  res: Response<ApiResponse<never>>,\n  _next: NextFunction,\n): void {\n  console.error(err);\n  res.status(500).json({ success: false, data: null, error: err.message });\n}\n",
     "quiz": {
-      "question": "Apa konsep utama dari Capstone Project: Full-Stack TypeScript Application?",
+      "question": "Apa keuntungan arsitektural utama memakai TypeScript di frontend sekaligus backend pada satu aplikasi full-stack?",
       "options": [
-        "Memastikan type safety dan arsitektur kode yang terstruktur",
-        "Menghapus pemeriksaan tipe pada saat compile time",
-        "Mengganti runtime JavaScript secara keseluruhan",
-        "Menonaktifkan fitur modern ECMAScript"
+        "Browser dapat menjalankan file .ts secara native",
+        "Hasil build frontend dan backend menjadi satu file",
+        "Definisi tipe dapat dibagikan (shared types) sehingga kontrak API konsisten dan perubahan skema di satu sisi langsung terdeteksi sebagai error kompilasi di sisi lain",
+        "Tidak perlu lagi melakukan validasi di server"
       ],
-      "answer": 0,
-      "explanation": "TypeScript menyediakan fitur ini untuk memperkuat keandalan tipe dan memudahkan pemeliharaan kode skala besar."
+      "answer": 2,
+      "explanation": "Dengan bahasa dan sistem tipe yang sama, interface DTO/model dapat tinggal di package bersama dan dipakai kedua sisi; mengganti nama atau tipe field API akan memunculkan error di semua pemakainya saat kompilasi. Validasi runtime di server tetap diperlukan, dan browser tetap hanya menjalankan JavaScript."
     }
   }
 ];

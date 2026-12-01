@@ -14,7 +14,8 @@ MODULES_DATA.forEach(mod => {
             duration: l.duration || "15 m",
             module: mod.title,
             level: "Semua",
-            code: "# " + l.title + "\nprint('Menjalankan: " + l.title.replace("'", "\'") + "')"
+            code: l.code || ("# " + l.title + "\nprint('Menjalankan: ' + l.title)"),
+            quiz: l.quiz || null
         });
     });
 });
@@ -289,9 +290,26 @@ function runCode() {
 }
 
 function checkQuiz() {
+    const lesson = lessons[currentLesson];
     const resultEl = document.getElementById('quiz-result');
     if (!resultEl) return;
-    resultEl.innerHTML = '<span class="text-slate-500 text-xs">Quiz engine belum tersedia.</span>';
+    if (!lesson || !lesson.quiz) {
+        resultEl.innerHTML = '<span class="text-slate-500 text-xs">Materi ini belum memiliki kuis.</span>';
+        return;
+    }
+    const selected = document.querySelector('input[name="quiz_option"]:checked') || document.querySelector('input[name="quiz-opt"]:checked');
+    if (!selected) {
+        resultEl.innerHTML = '<span class="text-amber-400 text-xs">Pilih salah satu jawaban terlebih dahulu.</span>';
+        return;
+    }
+    const val = parseInt(selected.value, 10);
+    const correctVal = lesson.quiz.correct_answer !== undefined ? lesson.quiz.correct_answer : (lesson.quiz.answer !== undefined ? lesson.quiz.answer : 0);
+    const expl = lesson.quiz.explanation ? '<div class="mt-1 opacity-90">' + escapeHtml(lesson.quiz.explanation) + '</div>' : '';
+    if (val === correctVal) {
+        resultEl.innerHTML = '<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs"><strong>Benar!</strong>' + expl + '</div>';
+    } else {
+        resultEl.innerHTML = '<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs"><strong>Belum tepat.</strong> Jawaban yang benar: ' + escapeHtml(lesson.quiz.options[correctVal] || '') + expl + '</div>';
+    }
 }
   window.app = { MODULES: MODULES_DATA, LESSONS: lessons, lessons, loadLesson, runCode, checkQuiz, renderNav, markComplete, resetProgress };
 }
